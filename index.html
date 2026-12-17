@@ -69,28 +69,36 @@
 <body class="h-[100dvh] w-screen overflow-hidden flex flex-col bg-[#FFF9EB] text-slate-700">
 
     <!-- ヘッダー：モード切替タブと音声オンオフ -->
-    <header class="shrink-0 px-2 sm:px-4 py-2 sm:py-3 bg-white/90 backdrop-blur-md shadow-sm border-b-2 border-amber-100 z-20">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-            <!-- 3つのあそびモード切替 -->
-            <nav class="flex items-center gap-1.5 sm:gap-3 flex-1 justify-center sm:justify-start" aria-label="あそびをえらぶ">
-                <button id="tab-number" onclick="switchMode('number')" class="bouncy-btn tab-active flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-2xl font-bold text-sm sm:text-lg bg-emerald-400 text-white border-b-4 border-emerald-600 shadow-md">
-                    <span class="text-xl sm:text-2xl">🔢</span>
+    <header class="shrink-0 px-2 sm:px-4 py-2 sm:py-2.5 bg-white/90 backdrop-blur-md shadow-sm border-b-2 border-amber-100 z-20">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
+            <!-- 5つのあそびモード切替（スマホでも押しやすい上下配置対応） -->
+            <nav class="flex items-center gap-1 sm:gap-2 flex-1 justify-center sm:justify-start" aria-label="あそびをえらぶ">
+                <button id="tab-number" onclick="switchMode('number')" class="bouncy-btn tab-active flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl font-bold text-[10px] sm:text-sm md:text-base bg-emerald-400 text-white border-b-4 border-emerald-600 shadow-md flex-1 sm:flex-none whitespace-nowrap">
+                    <span class="text-lg sm:text-xl leading-none">🔢</span>
                     <span>かずあわせ</span>
                 </button>
-                <button id="tab-puzzle" onclick="switchMode('puzzle')" class="bouncy-btn flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-2xl font-bold text-sm sm:text-lg bg-amber-100 text-amber-800 border-b-4 border-amber-300 hover:bg-amber-200">
-                    <span class="text-xl sm:text-2xl">🔺</span>
-                    <span>ずけいパズル</span>
+                <button id="tab-add" onclick="switchMode('add')" class="bouncy-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl font-bold text-[10px] sm:text-sm md:text-base bg-rose-100 text-rose-800 border-b-4 border-rose-300 hover:bg-rose-200 flex-1 sm:flex-none whitespace-nowrap">
+                    <span class="text-lg sm:text-xl leading-none">🧺</span>
+                    <span>あわせる</span>
                 </button>
-                <button id="tab-bubble" onclick="switchMode('bubble')" class="bouncy-btn flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-2xl font-bold text-sm sm:text-lg bg-sky-100 text-sky-800 border-b-4 border-sky-300 hover:bg-sky-200">
-                    <span class="text-xl sm:text-2xl">🫧</span>
-                    <span>しゃぼんだま</span>
+                <button id="tab-sub" onclick="switchMode('sub')" class="bouncy-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl font-bold text-[10px] sm:text-sm md:text-base bg-violet-100 text-violet-800 border-b-4 border-violet-300 hover:bg-violet-200 flex-1 sm:flex-none whitespace-nowrap">
+                    <span class="text-lg sm:text-xl leading-none">🍽️</span>
+                    <span>わける</span>
+                </button>
+                <button id="tab-puzzle" onclick="switchMode('puzzle')" class="bouncy-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl font-bold text-[10px] sm:text-sm md:text-base bg-amber-100 text-amber-800 border-b-4 border-amber-300 hover:bg-amber-200 flex-1 sm:flex-none whitespace-nowrap">
+                    <span class="text-lg sm:text-xl leading-none">🔺</span>
+                    <span>パズル</span>
+                </button>
+                <button id="tab-bubble" onclick="switchMode('bubble')" class="bouncy-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl font-bold text-[10px] sm:text-sm md:text-base bg-sky-100 text-sky-800 border-b-4 border-sky-300 hover:bg-sky-200 flex-1 sm:flex-none whitespace-nowrap">
+                    <span class="text-lg sm:text-xl leading-none">🫧</span>
+                    <span>しゃぼん</span>
                 </button>
             </nav>
 
             <!-- おと ON/OFF ボタン -->
-            <button id="sound-toggle" onclick="toggleSound()" class="bouncy-btn shrink-0 flex items-center justify-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-emerald-400 text-white font-bold text-sm sm:text-base border-b-4 border-emerald-600 shadow-md" aria-label="おとのきりかえ">
-                <span id="sound-icon" class="text-xl">🔊</span>
-                <span class="hidden sm:inline" id="sound-label">おと あり</span>
+            <button id="sound-toggle" onclick="toggleSound()" class="bouncy-btn shrink-0 flex items-center justify-center gap-1 px-2.5 sm:px-4 py-2 rounded-2xl bg-emerald-400 text-white font-bold text-sm sm:text-base border-b-4 border-emerald-600 shadow-md" aria-label="おとのきりかえ">
+                <span id="sound-icon" class="text-lg sm:text-xl">🔊</span>
+                <span class="hidden md:inline" id="sound-label">おと あり</span>
             </button>
         </div>
     </header>
@@ -98,7 +106,7 @@
     <!-- メインのあそびエリア（キャンバス） -->
     <main class="relative flex-1 w-full overflow-hidden flex flex-col">
         <!-- やさしいガイドメッセージ（上部） -->
-        <div id="guide-banner" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-10 bg-white/85 backdrop-blur-sm px-4 py-1.5 rounded-full shadow-sm border-2 border-amber-200 text-sm sm:text-base font-bold text-slate-600 whitespace-nowrap transition-opacity duration-300">
+        <div id="guide-banner" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-10 bg-white/90 backdrop-blur-sm px-3.5 py-1 rounded-full shadow-sm border-2 border-amber-200 text-xs sm:text-base font-bold text-slate-600 whitespace-nowrap max-w-[94vw] truncate transition-opacity duration-300">
             いくつ あるかな？ おなじ すうじを はめてみよう！
         </div>
 
@@ -106,51 +114,125 @@
         <div id="canvas-container" class="relative flex-1 w-full h-full overflow-hidden">
             <canvas id="main-canvas"></canvas>
 
-            <!-- クリア時のお祝いオーバーレイ（かずあわせ・ずけいパズル共通） -->
+            <!-- クリア時のお祝いオーバーレイ（全問題モード共通） -->
             <div id="stage-clear-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/25 backdrop-blur-[2px] p-4">
                 <div class="animate-pop-in bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl border-4 border-amber-300">
                     <div class="text-6xl mb-3 animate-float">🌟🎉🌟</div>
                     <h2 class="text-2xl sm:text-3xl font-black text-amber-500 mb-2">やったね！ すごいね！</h2>
-                    <p id="clear-subtext" class="text-slate-600 font-bold mb-6">ぜんぶ ぴたっと できたよ！</p>
+                    <p id="clear-subtext" class="text-slate-600 font-bold mb-6 text-base sm:text-lg">ぜんぶ ぴたっと できたよ！</p>
                     <button onclick="handleNextStage()" class="bouncy-btn w-full py-3.5 px-6 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-400 text-white font-black text-xl border-b-4 border-orange-600 shadow-lg">
                         つぎへ すすむ ▶
                     </button>
+                </div>
+            </div>
+
+            <!-- もんだいえらびモーダル（36〜40問を自由に選べるグリッド） -->
+            <div id="stage-select-modal" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-black/35 backdrop-blur-[2px] p-3 sm:p-6">
+                <div class="animate-pop-in bg-white rounded-3xl p-4 sm:p-6 max-w-2xl w-full max-h-[85%] flex flex-col shadow-2xl border-4 border-amber-300">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b-2 border-amber-100">
+                        <h3 id="stage-select-title" class="text-lg sm:text-2xl font-black text-slate-700">もんだいを えらぼう</h3>
+                        <button onclick="closeStageSelect()" class="bouncy-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 font-bold border-b-2 border-slate-300 text-sm sm:text-base">
+                            とじる ✕
+                        </button>
+                    </div>
+                    <div id="stage-select-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 sm:gap-2.5 overflow-y-auto p-1 flex-1"></div>
                 </div>
             </div>
         </div>
     </main>
 
     <!-- フッター：各モード専用の操作ツールバー -->
-    <footer class="shrink-0 bg-white/95 border-t-2 border-amber-100 px-3 py-2.5 sm:py-3 z-20">
-        <div class="max-w-5xl mx-auto">
+    <footer class="shrink-0 bg-white/95 border-t-2 border-amber-100 px-2 sm:px-3 py-2 sm:py-2.5 z-20">
+        <div class="max-w-6xl mx-auto">
 
             <!-- モード1：かずあわせ用コントロール -->
-            <div id="controls-number" class="flex items-center justify-between sm:justify-center gap-3 sm:gap-6">
-                <div class="flex items-center gap-2 bg-emerald-50 px-4 py-2 rounded-2xl border-2 border-emerald-200">
-                    <span class="text-xl">🍎</span>
-                    <span id="number-stage-label" class="font-black text-emerald-800 text-base sm:text-lg">ステージ 1 / 5</span>
+            <div id="controls-number" class="flex items-center justify-between sm:justify-center gap-2 sm:gap-4 flex-wrap">
+                <div class="flex items-center gap-1">
+                    <button onclick="prevStage('number')" class="bouncy-btn px-2.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 font-black border-b-2 border-emerald-300 text-sm sm:text-base" aria-label="まえのもんだい">◀</button>
+                    <button onclick="openStageSelect('number')" class="bouncy-btn flex items-center gap-1.5 bg-emerald-50 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border-2 border-emerald-200">
+                        <span class="text-lg">🍎</span>
+                        <span id="number-stage-label" class="font-black text-emerald-800 text-sm sm:text-base">1 / 40</span>
+                        <span class="text-xs text-emerald-600">▼</span>
+                    </button>
+                    <button onclick="nextStage('number')" class="bouncy-btn px-2.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 font-black border-b-2 border-emerald-300 text-sm sm:text-base" aria-label="つぎのもんだい">▶</button>
                 </div>
-                <button onclick="triggerNumberHint()" class="bouncy-btn flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-emerald-400 text-white font-bold text-sm sm:text-base border-b-4 border-emerald-600 shadow-md">
+                <button onclick="triggerNumberHint()" class="bouncy-btn flex items-center gap-1 px-3 sm:px-4 py-2 rounded-2xl bg-emerald-400 text-white font-bold text-sm sm:text-base border-b-4 border-emerald-600 shadow-md">
                     <span>💡</span>
                     <span>ヒント</span>
                 </button>
-                <button onclick="initNumberStage(currentNumberStage)" class="bouncy-btn flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm sm:text-base border-b-4 border-slate-300">
+                <button onclick="initNumberStage(currentNumberStage)" class="bouncy-btn flex items-center gap-1 px-3 sm:px-4 py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm sm:text-base border-b-4 border-slate-300">
+                    <span>🔄</span>
+                    <span>やりなおす</span>
+                </button>
+            </div>
+
+            <!-- 新設モード：あわせる（たしざん的）用コントロール -->
+            <div id="controls-add" class="hidden flex items-center justify-between sm:justify-center gap-2 sm:gap-4 flex-wrap">
+                <div class="flex items-center gap-1">
+                    <button onclick="prevStage('add')" class="bouncy-btn px-2.5 py-2 rounded-xl bg-rose-100 text-rose-800 font-black border-b-2 border-rose-300 text-sm sm:text-base" aria-label="まえのもんだい">◀</button>
+                    <button onclick="openStageSelect('add')" class="bouncy-btn flex items-center gap-1.5 bg-rose-50 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border-2 border-rose-200">
+                        <span class="text-lg">🧺</span>
+                        <span id="add-stage-label" class="font-black text-rose-800 text-sm sm:text-base">1 / 36</span>
+                        <span class="text-xs text-rose-600">▼</span>
+                    </button>
+                    <button onclick="nextStage('add')" class="bouncy-btn px-2.5 py-2 rounded-xl bg-rose-100 text-rose-800 font-black border-b-2 border-rose-300 text-sm sm:text-base" aria-label="つぎのもんだい">▶</button>
+                </div>
+                <button onclick="gatherAllAddItems()" class="bouncy-btn flex items-center gap-1 px-3 sm:px-4 py-2 rounded-2xl bg-rose-400 text-white font-bold text-sm sm:text-base border-b-4 border-rose-600 shadow-md">
+                    <span>✨</span>
+                    <span>ぜんぶ あつめる</span>
+                </button>
+                <button onclick="initAddStage(currentAddStage)" class="bouncy-btn flex items-center gap-1 px-3 sm:px-4 py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm sm:text-base border-b-4 border-slate-300">
+                    <span>🔄</span>
+                    <span>やりなおす</span>
+                </button>
+            </div>
+
+            <!-- 新設モード：わける（ひきざん的）用コントロール -->
+            <div id="controls-sub" class="hidden flex items-center justify-between sm:justify-center gap-2 sm:gap-4 flex-wrap">
+                <div class="flex items-center gap-1">
+                    <button onclick="prevStage('sub')" class="bouncy-btn px-2.5 py-2 rounded-xl bg-violet-100 text-violet-800 font-black border-b-2 border-violet-300 text-sm sm:text-base" aria-label="まえのもんだい">◀</button>
+                    <button onclick="openStageSelect('sub')" class="bouncy-btn flex items-center gap-1.5 bg-violet-50 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border-2 border-violet-200">
+                        <span class="text-lg">🍽️</span>
+                        <span id="sub-stage-label" class="font-black text-violet-800 text-sm sm:text-base">1 / 36</span>
+                        <span class="text-xs text-violet-600">▼</span>
+                    </button>
+                    <button onclick="nextStage('sub')" class="bouncy-btn px-2.5 py-2 rounded-xl bg-violet-100 text-violet-800 font-black border-b-2 border-violet-300 text-sm sm:text-base" aria-label="つぎのもんだい">▶</button>
+                </div>
+                <button onclick="autoDistributeSubOne()" class="bouncy-btn flex items-center gap-1 px-3 sm:px-4 py-2 rounded-2xl bg-violet-400 text-white font-bold text-sm sm:text-base border-b-4 border-violet-600 shadow-md">
+                    <span>👉</span>
+                    <span>1こ わたす</span>
+                </button>
+                <button onclick="initSubStage(currentSubStage)" class="bouncy-btn flex items-center gap-1 px-3 sm:px-4 py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm sm:text-base border-b-4 border-slate-300">
                     <span>🔄</span>
                     <span>やりなおす</span>
                 </button>
             </div>
 
             <!-- モード2：ずけいパズル用コントロール -->
-            <div id="controls-puzzle" class="hidden flex items-center justify-between sm:justify-center gap-3 sm:gap-6">
-                <div class="flex items-center gap-2 bg-amber-50 px-4 py-2 rounded-2xl border-2 border-amber-200">
-                    <span class="text-xl">⭐</span>
-                    <span id="puzzle-stage-label" class="font-black text-amber-800 text-base sm:text-lg">ステージ 1 / 5</span>
+            <div id="controls-puzzle" class="hidden flex items-center justify-between sm:justify-center gap-1.5 sm:gap-2.5 flex-wrap">
+                <div class="flex items-center gap-1">
+                    <button onclick="prevStage('puzzle')" class="bouncy-btn px-2 py-1.5 rounded-xl bg-amber-100 text-amber-800 font-black border-b-2 border-amber-300 text-xs sm:text-base" aria-label="まえのパズル">◀</button>
+                    <button onclick="openStageSelect('puzzle')" class="bouncy-btn flex items-center gap-1.5 bg-amber-50 px-2.5 sm:px-3 py-1.5 rounded-2xl border-2 border-amber-200">
+                        <span class="text-base sm:text-lg">⭐</span>
+                        <span id="puzzle-stage-label" class="font-black text-amber-800 text-xs sm:text-sm max-w-[115px] sm:max-w-none truncate">1 / 36</span>
+                        <span id="puzzle-remain-label" class="hidden sm:inline font-bold text-amber-600 text-xs bg-white px-2 py-0.5 rounded-full border border-amber-200">あと 12 こ</span>
+                        <span class="text-xs text-amber-600">▼</span>
+                    </button>
+                    <button onclick="nextStage('puzzle')" class="bouncy-btn px-2 py-1.5 rounded-xl bg-amber-100 text-amber-800 font-black border-b-2 border-amber-300 text-xs sm:text-base" aria-label="つぎのパズル">▶</button>
                 </div>
-                <button onclick="speakHintOrSparkle()" class="bouncy-btn flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-amber-400 text-white font-bold text-sm sm:text-base border-b-4 border-amber-600 shadow-md">
+                <button onclick="rotateSelectedPiece()" class="bouncy-btn flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-sky-400 text-white font-bold text-xs sm:text-sm border-b-4 border-sky-600 shadow-md">
+                    <span>↻</span>
+                    <span>まわす</span>
+                </button>
+                <button onclick="cyclePuzzleTray()" class="bouncy-btn flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-purple-400 text-white font-bold text-xs sm:text-sm border-b-4 border-purple-600 shadow-md">
+                    <span>🔀</span>
+                    <span>ほかのピース</span>
+                </button>
+                <button onclick="speakHintOrSparkle()" class="bouncy-btn flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-amber-400 text-white font-bold text-xs sm:text-sm border-b-4 border-amber-600 shadow-md">
                     <span>💡</span>
                     <span>ヒント</span>
                 </button>
-                <button onclick="initPuzzleStage(currentPuzzleStage)" class="bouncy-btn flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm sm:text-base border-b-4 border-slate-300">
+                <button onclick="initPuzzleStage(currentPuzzleStage)" class="bouncy-btn flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-xs sm:text-sm border-b-4 border-slate-300">
                     <span>🔄</span>
                     <span>やりなおす</span>
                 </button>
@@ -185,9 +267,31 @@
          */
 
         // --- グローバル状態管理 ---
-        let currentMode = 'number'; // 'number' | 'puzzle' | 'bubble'
+        let currentMode = 'number'; // 'number' | 'add' | 'sub' | 'puzzle' | 'bubble'
         let soundEnabled = true;
         let audioInitialized = false;
+
+        // クリア済みステージ記録（localStorageで安全に保存）
+        let clearedStages = { number: [], add: [], sub: [], puzzle: [] };
+        try {
+            const saved = localStorage.getItem('yubisaki_cleared_v2');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                ['number', 'add', 'sub', 'puzzle'].forEach(k => {
+                    if (Array.isArray(parsed[k])) clearedStages[k] = parsed[k];
+                });
+            }
+        } catch (e) {}
+
+        function markStageCleared(mode, idx) {
+            if (!clearedStages[mode]) return;
+            if (!clearedStages[mode].includes(idx)) {
+                clearedStages[mode].push(idx);
+                try {
+                    localStorage.setItem('yubisaki_cleared_v2', JSON.stringify(clearedStages));
+                } catch (e) {}
+            }
+        }
 
         // キャンバス関連
         const canvas = document.getElementById('main-canvas');
@@ -207,192 +311,203 @@
         let chimeSynth = null;
 
         /**
-         * ユーザー操作時にAudioContextを安全に開始する
+         * ユーザー操作時にTone.jsのオーディオコンテキストとシンセを安全に初期化する
          */
-        async function ensureAudioStarted() {
-            if (!soundEnabled) return;
+        function ensureAudioStarted() {
+            if (typeof Tone === 'undefined') return;
             try {
+                if (Tone.context && Tone.context.state !== 'running') {
+                    const startPromise = Tone.start();
+                    if (startPromise && typeof startPromise.catch === 'function') {
+                        startPromise.catch(() => {});
+                    }
+                }
                 if (!audioInitialized) {
-                    await Tone.start();
-                    // 木琴・マリンバのようなあたたかい音色
                     marimbaSynth = new Tone.PolySynth(Tone.Synth, {
                         oscillator: { type: 'sine' },
-                        envelope: { attack: 0.01, decay: 0.25, sustain: 0.05, release: 0.4 }
+                        envelope: { attack: 0.01, decay: 0.22, sustain: 0.05, release: 0.45 }
                     }).toDestination();
-                    marimbaSynth.volume.value = -6;
+                    marimbaSynth.volume.value = -8;
 
-                    // キラキラした鉄琴のような音色
                     chimeSynth = new Tone.PolySynth(Tone.Synth, {
                         oscillator: { type: 'triangle' },
-                        envelope: { attack: 0.005, decay: 0.3, sustain: 0.1, release: 0.8 }
+                        envelope: { attack: 0.005, decay: 0.25, sustain: 0.08, release: 0.65 }
                     }).toDestination();
                     chimeSynth.volume.value = -10;
 
                     audioInitialized = true;
-                } else if (Tone.context.state !== 'running') {
-                    await Tone.context.resume();
                 }
-            } catch (err) {
-                console.warn('音声の初期化をスキップしました:', err);
+            } catch (e) {
+                console.warn('Audio initialization skipped:', e);
             }
         }
 
         /**
-         * 心地よい単音を鳴らす
-         */
-        function playGentleNote(index = null) {
-            if (!soundEnabled || !audioInitialized || !marimbaSynth) return;
-            try {
-                const noteIndex = index !== null
-                    ? Math.max(0, Math.min(PENTATONIC_NOTES.length - 1, index))
-                    : Math.floor(Math.random() * PENTATONIC_NOTES.length);
-                marimbaSynth.triggerAttackRelease(PENTATONIC_NOTES[noteIndex], '8n');
-            } catch (e) {}
-        }
-
-        /**
-         * パズルがはまった時の「キラリン♪」音
-         */
-        function playSnapSound() {
-            if (!soundEnabled || !audioInitialized || !chimeSynth) return;
-            try {
-                const now = Tone.now();
-                chimeSynth.triggerAttackRelease('C5', '16n', now);
-                chimeSynth.triggerAttackRelease('E5', '16n', now + 0.07);
-                chimeSynth.triggerAttackRelease('G5', '8n', now + 0.14);
-            } catch (e) {}
-        }
-
-        /**
-         * ステージクリア時のファンファーレ
-         */
-        function playFanfareSound() {
-            if (!soundEnabled || !audioInitialized || !chimeSynth) return;
-            try {
-                const now = Tone.now();
-                const melody = [
-                    { note: 'C5', time: 0 },
-                    { note: 'E5', time: 0.12 },
-                    { note: 'G5', time: 0.24 },
-                    { note: 'C6', time: 0.38 }
-                ];
-                melody.forEach(m => chimeSynth.triggerAttackRelease(m.note, '8n', now + m.time));
-            } catch (e) {}
-        }
-
-        /**
-         * 音声ON/OFFの切り替え
+         * 効果音のON/OFFを切り替え、ヘッダーのボタン表示を更新する
          */
         function toggleSound() {
             soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle');
             const icon = document.getElementById('sound-icon');
             const label = document.getElementById('sound-label');
-            const btn = document.getElementById('sound-toggle');
 
             if (soundEnabled) {
-                icon.textContent = '🔊';
-                label.textContent = 'おと あり';
-                btn.className = 'bouncy-btn shrink-0 flex items-center justify-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-emerald-400 text-white font-bold text-sm sm:text-base border-b-4 border-emerald-600 shadow-md';
-                ensureAudioStarted().then(() => playGentleNote(5));
+                ensureAudioStarted();
+                playGentleNote(5);
+                if (btn) btn.className = 'bouncy-btn shrink-0 flex items-center justify-center gap-1 px-2.5 sm:px-4 py-2 rounded-2xl bg-emerald-400 text-white font-bold text-sm sm:text-base border-b-4 border-emerald-600 shadow-md';
+                if (icon) icon.textContent = '🔊';
+                if (label) label.textContent = 'おと あり';
             } else {
-                icon.textContent = '🔇';
-                label.textContent = 'おと なし';
-                btn.className = 'bouncy-btn shrink-0 flex items-center justify-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-slate-300 text-slate-600 font-bold text-sm sm:text-base border-b-4 border-slate-400';
+                if (btn) btn.className = 'bouncy-btn shrink-0 flex items-center justify-center gap-1 px-2.5 sm:px-4 py-2 rounded-2xl bg-slate-300 text-slate-700 font-bold text-sm sm:text-base border-b-4 border-slate-400 shadow-md';
+                if (icon) icon.textContent = '🔇';
+                if (label) label.textContent = 'おと なし';
             }
         }
 
-        // --- 共通エフェクト（パーティクル） ---
-        function spawnSparkles(x, y, color, count = 14) {
-            const shapes = ['circle', 'star'];
+        /**
+         * ペンタトニックスケールでやさしいマリンバ風の音を鳴らす
+         * @param {number} noteIdx - 音階インデックス
+         */
+        function playGentleNote(noteIdx = 0) {
+            if (!soundEnabled || !audioInitialized || !marimbaSynth) return;
+            try {
+                const len = PENTATONIC_NOTES.length;
+                const safeIdx = ((Math.floor(noteIdx) || 0) % len + len) % len;
+                marimbaSynth.triggerAttackRelease(PENTATONIC_NOTES[safeIdx], '8n');
+            } catch (e) {}
+        }
+
+        /**
+         * ピースやタイルがピタッとはまった時の心地よい効果音
+         */
+        function playSnapSound() {
+            if (!soundEnabled || !audioInitialized) return;
+            const synth = chimeSynth || marimbaSynth;
+            if (!synth) return;
+            try {
+                const now = Tone.now();
+                synth.triggerAttackRelease('E5', '16n', now);
+                synth.triggerAttackRelease('C6', '8n', now + 0.08);
+            } catch (e) {}
+        }
+
+        /**
+         * ステージクリアや10個達成時のお祝いファンファーレ
+         */
+        function playFanfareSound() {
+            if (!soundEnabled || !audioInitialized) return;
+            const synth = chimeSynth || marimbaSynth;
+            if (!synth) return;
+            try {
+                const now = Tone.now();
+                const melody = ['C5', 'E5', 'G5', 'C6'];
+                melody.forEach((note, idx) => {
+                    synth.triggerAttackRelease(note, '8n', now + idx * 0.1);
+                });
+                synth.triggerAttackRelease(['C5', 'E5', 'G5'], '4n', now + 0.45);
+            } catch (e) {}
+        }
+
+        /**
+         * 指定位置にキラキラのパーティクルを発生させる
+         */
+        function spawnSparkles(x, y, color = '#FBBF24', count = 12) {
             for (let i = 0; i < count; i++) {
                 const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-                const speed = 2 + Math.random() * 5;
+                const speed = 2 + Math.random() * 4.5;
                 particles.push({
-                    x, y,
+                    kind: 'sparkle',
+                    x,
+                    y,
                     vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.8,
                     size: 4 + Math.random() * 6,
-                    color: color || `hsl(${Math.random() * 360}, 85%, 65%)`,
+                    color,
                     alpha: 1,
                     decay: 0.02 + Math.random() * 0.02,
-                    shape: shapes[Math.floor(Math.random() * shapes.length)],
-                    gravity: 0.08
-                });
-            }
-        }
-
-        function spawnConfetti() {
-            for (let i = 0; i < 65; i++) {
-                particles.push({
-                    x: canvasWidth * (0.2 + Math.random() * 0.6),
-                    y: canvasHeight * 0.35,
-                    vx: (Math.random() - 0.5) * 12,
-                    vy: -4 - Math.random() * 9,
-                    size: 6 + Math.random() * 7,
-                    color: `hsl(${Math.random() * 360}, 90%, 60%)`,
-                    alpha: 1,
-                    decay: 0.008 + Math.random() * 0.008,
-                    shape: 'rect',
+                    gravity: 0.08,
                     rotation: Math.random() * Math.PI * 2,
-                    vRot: (Math.random() - 0.5) * 0.25,
-                    gravity: 0.18
+                    rotSpeed: (Math.random() - 0.5) * 0.2
                 });
             }
         }
 
+        /**
+         * お祝い用のカラフルな紙吹雪を画面上部から降らせる
+         */
+        function spawnConfetti() {
+            const colors = ['#FF6B6B', '#FBBF24', '#34D399', '#38BDF8', '#A78BFA', '#F472B6'];
+            const count = 65;
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    kind: 'confetti',
+                    x: Math.random() * canvasWidth,
+                    y: -10 - Math.random() * canvasHeight * 0.25,
+                    vx: (Math.random() - 0.5) * 3.2,
+                    vy: 2 + Math.random() * 3.5,
+                    w: 7 + Math.random() * 7,
+                    h: 5 + Math.random() * 5,
+                    color: colors[i % colors.length],
+                    alpha: 1,
+                    decay: 0.006 + Math.random() * 0.005,
+                    gravity: 0.04,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.25
+                });
+            }
+        }
+
+        /**
+         * パーティクル（キラキラ・紙吹雪）の物理更新と描画を行う
+         */
         function updateAndDrawParticles() {
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
+                p.vy += p.gravity;
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += p.gravity;
+                p.rotation += p.rotSpeed;
                 p.alpha -= p.decay;
 
-                if (p.alpha <= 0) {
+                if (p.alpha <= 0 || p.y > canvasHeight + 40) {
                     particles.splice(i, 1);
                     continue;
                 }
 
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
                 ctx.fillStyle = p.color;
 
-                if (p.shape === 'circle') {
+                if (p.kind === 'confetti') {
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 2);
                     ctx.fill();
-                } else if (p.shape === 'star') {
-                    drawStarPath(ctx, p.x, p.y, 5, p.size * 1.4, p.size * 0.6);
+                } else {
+                    // 4方向のひし形スター（キラキラ）
+                    const r = p.size;
+                    const inner = r * 0.35;
+                    ctx.beginPath();
+                    for (let k = 0; k < 8; k++) {
+                        const rad = k % 2 === 0 ? r : inner;
+                        const a = (Math.PI / 4) * k;
+                        const px = Math.cos(a) * rad;
+                        const py = Math.sin(a) * rad;
+                        if (k === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
                     ctx.fill();
-                } else if (p.shape === 'rect') {
-                    p.rotation += p.vRot;
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.rotation);
-                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
                 }
                 ctx.restore();
             }
         }
 
-        // --- 図形描画ヘルパー関数 ---
-        function drawStarPath(context, cx, cy, spikes, outerRadius, innerRadius) {
-            let rot = (Math.PI / 2) * 3;
-            let step = Math.PI / spikes;
-            context.beginPath();
-            context.moveTo(cx, cy - outerRadius);
-            for (let i = 0; i < spikes; i++) {
-                context.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
-                rot += step;
-                context.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
-                rot += step;
-            }
-            context.closePath();
-        }
-
         /**
-         * 相対頂点配列または円を使って大きな図形パスを作成する
+         * 相対頂点配列または円・半円を使って大きな図形パスを作成する
          * @param {CanvasRenderingContext2D} context
-         * @param {Object} shapeDef - { kind: 'poly', pts: [[x,y], ...] } または { kind: 'circle', r }
+         * @param {Object} shapeDef - { kind: 'poly' | 'circle' | 'semi', ... }
          * @param {number} cx - 中心X座標
          * @param {number} cy - 中心Y座標
          * @param {number} unit - 基準サイズ(px)
@@ -401,6 +516,10 @@
             context.beginPath();
             if (shapeDef.kind === 'circle') {
                 context.arc(cx, cy, shapeDef.r * unit, 0, Math.PI * 2);
+            } else if (shapeDef.kind === 'semi') {
+                const r = shapeDef.r * unit;
+                context.arc(cx, cy + r * 0.5, r, Math.PI, 0, false);
+                context.closePath();
             } else if (shapeDef.kind === 'poly') {
                 shapeDef.pts.forEach((p, idx) => {
                     const px = cx + p[0] * unit;
@@ -412,58 +531,182 @@
             }
         }
 
+        /**
+         * やさしい「ぶぶっ（もういちど）」音
+         */
+        function playSoftTryAgainSound() {
+            if (!soundEnabled || !audioInitialized || !marimbaSynth) return;
+            try {
+                const now = Tone.now();
+                marimbaSynth.triggerAttackRelease('C3', '16n', now);
+                marimbaSynth.triggerAttackRelease('A2', '8n', now + 0.08);
+            } catch (e) {}
+        }
+
+        /**
+         * ガイドバナーの文言を更新する
+         */
+        function setGuideText(text) {
+            const guide = document.getElementById('guide-banner');
+            if (guide) guide.textContent = text;
+        }
+
+        /**
+         * お皿（丸みを帯びた立体的なプレート）を描画する
+         */
+        function drawPlate(x, y, w, h, fillColor, strokeColor, labelText = '', badgeColor = null) {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.08)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetY = 5;
+            ctx.fillStyle = fillColor;
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.roundRect(x - w / 2, y - h / 2, w, h, Math.min(34, h * 0.42));
+            ctx.fill();
+            ctx.stroke();
+            ctx.shadowColor = 'transparent';
+
+            // 内側の少し凹んだリム
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.06)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(x - w / 2 + 8, y - h / 2 + 8, w - 16, h - 16, Math.min(28, (h - 16) * 0.42));
+            ctx.stroke();
+
+            if (labelText) {
+                ctx.fillStyle = badgeColor || strokeColor;
+                ctx.font = `900 ${Math.max(13, Math.min(18, w * 0.085))}px "Zen Maru Gothic", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(labelText, x, y - h / 2 - 14);
+            }
+            ctx.restore();
+        }
+
+        /**
+         * 皿の中に並べる具体物のグリッド座標リストを計算する
+         */
+        function computePlateSlots(cx, cy, w, h, count) {
+            const slots = [];
+            if (count <= 0) return slots;
+            const cols = count <= 2 ? count : (count <= 4 ? 2 : (count <= 6 ? 3 : (count <= 8 ? 4 : 5)));
+            const rows = Math.ceil(count / cols);
+            const innerW = w * 0.78;
+            const innerH = h * 0.74;
+            const stepX = cols > 1 ? Math.min(innerW / cols, 48) : 0;
+            const stepY = rows > 1 ? Math.min(innerH / rows, 46) : 0;
+            for (let i = 0; i < count; i++) {
+                const r = Math.floor(i / cols);
+                const c = i % cols;
+                const itemsInRow = (r === rows - 1 && count % cols !== 0) ? (count % cols) : cols;
+                const rowStartX = cx - ((itemsInRow - 1) * stepX) / 2;
+                const rowStartY = cy - ((rows - 1) * stepY) / 2;
+                slots.push({ x: rowStartX + c * stepX, y: rowStartY + r * stepY });
+            }
+            return slots;
+        }
+
+        /**
+         * 答え選択ボタン（3択）のレイアウトと描画
+         */
+        function drawChoiceButtons(buttons) {
+            buttons.forEach(btn => {
+                if (btn.shake > 0.01) btn.shake *= 0.82;
+                else btn.shake = 0;
+                const shakeX = Math.sin(Date.now() * 0.08) * btn.shake * 8;
+
+                ctx.save();
+                ctx.translate(btn.x + shakeX, btn.y);
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.14)';
+                ctx.shadowBlur = 8;
+                ctx.shadowOffsetY = 5;
+                ctx.fillStyle = btn.wrongFlash > 0 ? '#FCA5A5' : btn.color;
+                ctx.beginPath();
+                ctx.roundRect(-btn.w / 2, -btn.h / 2, btn.w, btn.h, 20);
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                ctx.shadowColor = 'transparent';
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `900 ${Math.min(btn.h * 0.58, 38)}px "Zen Maru Gothic", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(btn.value), 0, 2);
+                ctx.restore();
+
+                if (btn.wrongFlash > 0) btn.wrongFlash--;
+            });
+        }
+
+        /**
+         * 正解値を含む重複なしの3択数値配列を生成する（1〜10の範囲）
+         */
+        function makeNumberChoices(answer, minVal = 1, maxVal = 10) {
+            const set = new Set([answer]);
+            const offsets = [-2, -1, 1, 2, -3, 3];
+            while (set.size < 3) {
+                const pick = answer + offsets[Math.floor(Math.random() * offsets.length)];
+                if (pick >= minVal && pick <= maxVal) set.add(pick);
+            }
+            const arr = Array.from(set);
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
 
         /**
          * ====================================================================
-         * モード1：かずあわせ（数と量のマッチング＆かんたん足し算）
+         * モード1：かずあわせ（数と量のマッチング：1〜10 / 全40ステージ）
          * ====================================================================
          */
         const NUMBER_STAGES = [
-            {
-                title: '1・2・3 を あわせよう',
-                type: 'count',
-                cards: [
-                    { emoji: '🍎', count: 1, color: '#FF6B6B' },
-                    { emoji: '🍎', count: 2, color: '#FF6B6B' },
-                    { emoji: '🍎', count: 3, color: '#FF6B6B' }
-                ]
-            },
-            {
-                title: '2・4・5 を あわせよう',
-                type: 'count',
-                cards: [
-                    { emoji: '⭐', count: 2, color: '#F59E0B' },
-                    { emoji: '⭐', count: 4, color: '#F59E0B' },
-                    { emoji: '⭐', count: 5, color: '#F59E0B' }
-                ]
-            },
-            {
-                title: '3・5・6 を あわせよう',
-                type: 'count',
-                cards: [
-                    { emoji: '🍓', count: 3, color: '#F43F5E' },
-                    { emoji: '🍓', count: 5, color: '#F43F5E' },
-                    { emoji: '🍓', count: 6, color: '#F43F5E' }
-                ]
-            },
-            {
-                title: '6・7・8 を あわせよう',
-                type: 'count',
-                cards: [
-                    { emoji: '🍊', count: 6, color: '#FB923C' },
-                    { emoji: '🍊', count: 7, color: '#FB923C' },
-                    { emoji: '🍊', count: 8, color: '#FB923C' }
-                ]
-            },
-            {
-                title: 'あわせて いくつ？（たしざん）',
-                type: 'add',
-                cards: [
-                    { emoji: '🍌', left: 1, right: 1, count: 2, color: '#EAB308' },
-                    { emoji: '🍌', left: 2, right: 1, count: 3, color: '#EAB308' },
-                    { emoji: '🍌', left: 2, right: 2, count: 4, color: '#EAB308' }
-                ]
-            }
+            { title: '1・2・3', cards: [{ emoji: '🍎', count: 1, color: '#FF6B6B' }, { emoji: '🍎', count: 2, color: '#FF6B6B' }, { emoji: '🍎', count: 3, color: '#FF6B6B' }] },
+            { title: '2・4・5', cards: [{ emoji: '⭐', count: 2, color: '#F59E0B' }, { emoji: '⭐', count: 4, color: '#F59E0B' }, { emoji: '⭐', count: 5, color: '#F59E0B' }] },
+            { title: '4・5・6', cards: [{ emoji: '🍓', count: 4, color: '#F43F5E' }, { emoji: '🍓', count: 5, color: '#F43F5E' }, { emoji: '🍓', count: 6, color: '#F43F5E' }] },
+            { title: '6・7・8', cards: [{ emoji: '🍊', count: 6, color: '#FB923C' }, { emoji: '🍊', count: 7, color: '#FB923C' }, { emoji: '🍊', count: 8, color: '#FB923C' }] },
+            { title: '8・9・10', cards: [{ emoji: '🍌', count: 8, color: '#EAB308' }, { emoji: '🍌', count: 9, color: '#EAB308' }, { emoji: '🍌', count: 10, color: '#EAB308' }] },
+            { title: '1・3・4', cards: [{ emoji: '🍇', count: 1, color: '#A855F7' }, { emoji: '🍇', count: 3, color: '#A855F7' }, { emoji: '🍇', count: 4, color: '#A855F7' }] },
+            { title: '2・3・5', cards: [{ emoji: '🍒', count: 2, color: '#EF4444' }, { emoji: '🍒', count: 3, color: '#EF4444' }, { emoji: '🍒', count: 5, color: '#EF4444' }] },
+            { title: '1・2・4', cards: [{ emoji: '🍑', count: 1, color: '#FB7185' }, { emoji: '🍑', count: 2, color: '#FB7185' }, { emoji: '🍑', count: 4, color: '#FB7185' }] },
+            { title: '3・4・5', cards: [{ emoji: '🍉', count: 3, color: '#10B981' }, { emoji: '🍉', count: 4, color: '#10B981' }, { emoji: '🍉', count: 5, color: '#10B981' }] },
+            { title: '2・3・6', cards: [{ emoji: '🍈', count: 2, color: '#22C55E' }, { emoji: '🍈', count: 3, color: '#22C55E' }, { emoji: '🍈', count: 6, color: '#22C55E' }] },
+            { title: '3・5・6', cards: [{ emoji: '🚗', count: 3, color: '#EF4444' }, { emoji: '🚗', count: 5, color: '#EF4444' }, { emoji: '🚗', count: 6, color: '#EF4444' }] },
+            { title: '4・6・7', cards: [{ emoji: '🐱', count: 4, color: '#F59E0B' }, { emoji: '🐱', count: 6, color: '#F59E0B' }, { emoji: '🐱', count: 7, color: '#F59E0B' }] },
+            { title: '1・4・5', cards: [{ emoji: '🐶', count: 1, color: '#D97706' }, { emoji: '🐶', count: 4, color: '#D97706' }, { emoji: '🐶', count: 5, color: '#D97706' }] },
+            { title: '2・5・7', cards: [{ emoji: '🐰', count: 2, color: '#F472B6' }, { emoji: '🐰', count: 5, color: '#F472B6' }, { emoji: '🐰', count: 7, color: '#F472B6' }] },
+            { title: '3・6・7', cards: [{ emoji: '🐻', count: 3, color: '#B45309' }, { emoji: '🐻', count: 6, color: '#B45309' }, { emoji: '🐻', count: 7, color: '#B45309' }] },
+            { title: '5・6・8', cards: [{ emoji: '🐸', count: 5, color: '#22C55E' }, { emoji: '🐸', count: 6, color: '#22C55E' }, { emoji: '🐸', count: 8, color: '#22C55E' }] },
+            { title: '4・7・8', cards: [{ emoji: '🌸', count: 4, color: '#F472B6' }, { emoji: '🌸', count: 7, color: '#F472B6' }, { emoji: '🌸', count: 8, color: '#F472B6' }] },
+            { title: '3・5・8', cards: [{ emoji: '🌻', count: 3, color: '#EAB308' }, { emoji: '🌻', count: 5, color: '#EAB308' }, { emoji: '🌻', count: 8, color: '#EAB308' }] },
+            { title: '5・7・9', cards: [{ emoji: '🍩', count: 5, color: '#EC4899' }, { emoji: '🍩', count: 7, color: '#EC4899' }, { emoji: '🍩', count: 9, color: '#EC4899' }] },
+            { title: '6・8・9', cards: [{ emoji: '🍪', count: 6, color: '#D97706' }, { emoji: '🍪', count: 8, color: '#D97706' }, { emoji: '🍪', count: 9, color: '#D97706' }] },
+            { title: '4・6・9', cards: [{ emoji: '🎈', count: 4, color: '#EF4444' }, { emoji: '🎈', count: 6, color: '#EF4444' }, { emoji: '🎈', count: 9, color: '#EF4444' }] },
+            { title: '5・8・10', cards: [{ emoji: '🐟', count: 5, color: '#0EA5E9' }, { emoji: '🐟', count: 8, color: '#0EA5E9' }, { emoji: '🐟', count: 10, color: '#0EA5E9' }] },
+            { title: '6・9・10', cards: [{ emoji: '🐢', count: 6, color: '#10B981' }, { emoji: '🐢', count: 9, color: '#10B981' }, { emoji: '🐢', count: 10, color: '#10B981' }] },
+            { title: '7・8・9', cards: [{ emoji: '🐥', count: 7, color: '#EAB308' }, { emoji: '🐥', count: 8, color: '#EAB308' }, { emoji: '🐥', count: 9, color: '#EAB308' }] },
+            { title: '7・9・10', cards: [{ emoji: '🐞', count: 7, color: '#EF4444' }, { emoji: '🐞', count: 9, color: '#EF4444' }, { emoji: '🐞', count: 10, color: '#EF4444' }] },
+            { title: '1・5・10', cards: [{ emoji: '🍄', count: 1, color: '#F43F5E' }, { emoji: '🍄', count: 5, color: '#F43F5E' }, { emoji: '🍄', count: 10, color: '#F43F5E' }] },
+            { title: '2・6・10', cards: [{ emoji: '🥕', count: 2, color: '#F97316' }, { emoji: '🥕', count: 6, color: '#F97316' }, { emoji: '🥕', count: 10, color: '#F97316' }] },
+            { title: '3・7・9', cards: [{ emoji: '🌽', count: 3, color: '#EAB308' }, { emoji: '🌽', count: 7, color: '#EAB308' }, { emoji: '🌽', count: 9, color: '#EAB308' }] },
+            { title: '4・5・8', cards: [{ emoji: '🍙', count: 4, color: '#64748B' }, { emoji: '🍙', count: 5, color: '#64748B' }, { emoji: '🍙', count: 8, color: '#64748B' }] },
+            { title: '2・4・8', cards: [{ emoji: '🍦', count: 2, color: '#F472B6' }, { emoji: '🍦', count: 4, color: '#F472B6' }, { emoji: '🍦', count: 8, color: '#F472B6' }] },
+            { title: 'ミックス①', cards: [{ emoji: '🍎', count: 3, color: '#EF4444' }, { emoji: '🍌', count: 5, color: '#EAB308' }, { emoji: '🍇', count: 7, color: '#A855F7' }] },
+            { title: 'ミックス②', cards: [{ emoji: '🚗', count: 2, color: '#EF4444' }, { emoji: '🚌', count: 4, color: '#F59E0B' }, { emoji: '🚕', count: 6, color: '#EAB308' }] },
+            { title: 'ミックス③', cards: [{ emoji: '🐱', count: 5, color: '#F59E0B' }, { emoji: '🐶', count: 7, color: '#D97706' }, { emoji: '🐰', count: 9, color: '#F472B6' }] },
+            { title: 'ミックス④', cards: [{ emoji: '⭐', count: 4, color: '#F59E0B' }, { emoji: '🌙', count: 6, color: '#6366F1' }, { emoji: '☀️', count: 8, color: '#F97316' }] },
+            { title: 'ミックス⑤', cards: [{ emoji: '🍓', count: 6, color: '#F43F5E' }, { emoji: '🍒', count: 7, color: '#EF4444' }, { emoji: '🍉', count: 10, color: '#10B981' }] },
+            { title: 'ミックス⑥', cards: [{ emoji: '🐼', count: 3, color: '#475569' }, { emoji: '🐸', count: 8, color: '#22C55E' }, { emoji: '🐧', count: 9, color: '#0EA5E9' }] },
+            { title: 'ミックス⑦', cards: [{ emoji: '🍩', count: 4, color: '#EC4899' }, { emoji: '🍰', count: 7, color: '#F43F5E' }, { emoji: '🍪', count: 10, color: '#D97706' }] },
+            { title: 'ミックス⑧', cards: [{ emoji: '🌸', count: 5, color: '#F472B6' }, { emoji: '🌷', count: 8, color: '#EC4899' }, { emoji: '🍀', count: 9, color: '#10B981' }] },
+            { title: 'ミックス⑨', cards: [{ emoji: '🐟', count: 7, color: '#0EA5E9' }, { emoji: '🐙', count: 8, color: '#EF4444' }, { emoji: '🦀', count: 10, color: '#F97316' }] },
+            { title: 'ミックス⑩', cards: [{ emoji: '🎈', count: 8, color: '#EF4444' }, { emoji: '🎁', count: 9, color: '#8B5CF6' }, { emoji: '🎀', count: 10, color: '#EC4899' }] }
         ];
 
         let currentNumberStage = 0;
@@ -479,16 +722,16 @@
          * かずあわせステージを初期化する
          */
         function initNumberStage(stageIdx) {
-            currentNumberStage = stageIdx % NUMBER_STAGES.length;
+            currentNumberStage = ((stageIdx % NUMBER_STAGES.length) + NUMBER_STAGES.length) % NUMBER_STAGES.length;
             const stage = NUMBER_STAGES[currentNumberStage];
-            document.getElementById('number-stage-label').textContent = `ステージ ${currentNumberStage + 1} / ${NUMBER_STAGES.length}`;
+            document.getElementById('number-stage-label').textContent = `${currentNumberStage + 1} / ${NUMBER_STAGES.length}`;
             document.getElementById('stage-clear-modal').classList.add('hidden');
 
             const count = stage.cards.length;
             const maxAreaW = Math.min(canvasWidth * 0.94, 860);
             const gap = Math.min(20, canvasWidth * 0.03);
             const cardW = (maxAreaW - gap * (count - 1)) / count;
-            const cardH = Math.min(canvasHeight * 0.46, 290);
+            const cardH = Math.min(canvasHeight * 0.48, 300);
             const startX = (canvasWidth - maxAreaW) / 2;
             const cardY = Math.max(58, canvasHeight * 0.14);
 
@@ -497,7 +740,7 @@
             draggingNumberTile = null;
             numberHintTarget = -1;
 
-            // カードの並びを少しシャッフルして毎回新鮮にする
+            // カードの並びをシャッフルして毎回新鮮にする
             const cardOrder = stage.cards.map((c, idx) => ({ ...c, origIdx: idx }));
             for (let i = cardOrder.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -511,49 +754,30 @@
                 const slotX = cx + cardW / 2;
                 const slotY = cardY + cardH - tileSize * 0.65 - 10;
 
-                // カード内の絵文字の配置座標を計算
+                // カード内の絵文字の配置座標を計算（5のまとまりを意識しやすい列数）
                 const items = [];
-                if (stage.type === 'count') {
-                    const cols = c.count <= 3 ? c.count : (c.count <= 6 ? 3 : 4);
-                    const rows = Math.ceil(c.count / cols);
-                    const areaTop = cardY + 18;
-                    const areaH = cardH - tileSize - 36;
-                    const stepX = Math.min(cardW * 0.84 / cols, 52);
-                    const stepY = Math.min(areaH / Math.max(rows, 1), 50);
+                const cols = c.count <= 3 ? c.count : (c.count <= 6 ? 3 : (c.count <= 8 ? 4 : 5));
+                const rows = Math.ceil(c.count / cols);
+                const areaTop = cardY + 18;
+                const areaH = cardH - tileSize - 36;
+                const stepX = Math.min(cardW * 0.86 / cols, 48);
+                const stepY = Math.min(areaH / Math.max(rows, 1), 48);
 
-                    for (let k = 0; k < c.count; k++) {
-                        const r = Math.floor(k / cols);
-                        const itemsInRow = (r === rows - 1 && c.count % cols !== 0) ? (c.count % cols) : cols;
-                        const colIdx = k % cols;
-                        const rowStartX = cx + cardW / 2 - ((itemsInRow - 1) * stepX) / 2;
-                        const rowStartY = areaTop + areaH / 2 - ((rows - 1) * stepY) / 2;
-                        items.push({
-                            x: rowStartX + colIdx * stepX,
-                            y: rowStartY + r * stepY,
-                            bounce: 0
-                        });
-                    }
-                } else {
-                    // たしざん表示（左のまとまり ＋ 右のまとまり）
-                    const areaTop = cardY + 20;
-                    const areaH = cardH - tileSize - 40;
-                    const midY = areaTop + areaH / 2;
-                    const leftCenterX = cx + cardW * 0.27;
-                    const rightCenterX = cx + cardW * 0.73;
-
-                    for (let l = 0; l < c.left; l++) {
-                        const offY = c.left === 1 ? 0 : (l === 0 ? -18 : 18);
-                        items.push({ x: leftCenterX, y: midY + offY, bounce: 0 });
-                    }
-                    for (let r = 0; r < c.right; r++) {
-                        const offY = c.right === 1 ? 0 : (r === 0 ? -18 : 18);
-                        items.push({ x: rightCenterX, y: midY + offY, bounce: 0 });
-                    }
+                for (let k = 0; k < c.count; k++) {
+                    const r = Math.floor(k / cols);
+                    const itemsInRow = (r === rows - 1 && c.count % cols !== 0) ? (c.count % cols) : cols;
+                    const colIdx = k % cols;
+                    const rowStartX = cx + cardW / 2 - ((itemsInRow - 1) * stepX) / 2;
+                    const rowStartY = areaTop + areaH / 2 - ((rows - 1) * stepY) / 2;
+                    items.push({
+                        x: rowStartX + colIdx * stepX,
+                        y: rowStartY + r * stepY,
+                        bounce: 0
+                    });
                 }
 
                 numberCards.push({
                     id: idx,
-                    type: stage.type,
                     emoji: c.emoji,
                     answer: c.count,
                     color: c.color,
@@ -638,18 +862,8 @@
                 ctx.stroke();
                 ctx.shadowColor = 'transparent';
 
-                // たしざんモードなら中央に「＋」を表示
-                if (card.type === 'add') {
-                    ctx.fillStyle = '#10B981';
-                    ctx.font = `900 ${Math.min(34, card.w * 0.18)}px "Zen Maru Gothic", sans-serif`;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    const midY = card.y + (card.h - card.slotSize - 20) / 2 + 10;
-                    ctx.fillText('＋', card.x + card.w / 2, midY);
-                }
-
                 // 絵文字アイテムを描画（タップするとポンと跳ねる）
-                const emojiFont = Math.max(22, Math.min(card.w * 0.22, 40));
+                const emojiFont = Math.max(18, Math.min(card.w * 0.18, 36));
                 ctx.font = `${emojiFont}px sans-serif`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
@@ -749,104 +963,1407 @@
 
         /**
          * ====================================================================
-         * モード2：おおきな ずけいパズル（図形の合成・空間認識）
-         * 大きな三角形・四角形・台形・円を組み合わせて1つの絵を完成させる
+         * 新設モード：あわせる（2つの具体物を1つにまとめる / 全36ステージ）
          * ====================================================================
          */
+        const ADD_STAGES = [
+            { a: 1, b: 1, emojiA: '🍎', emojiB: '🍎' }, { a: 1, b: 2, emojiA: '🍓', emojiB: '🍓' },
+            { a: 2, b: 1, emojiA: '🍊', emojiB: '🍊' }, { a: 2, b: 2, emojiA: '⭐', emojiB: '⭐' },
+            { a: 1, b: 3, emojiA: '🍌', emojiB: '🍌' }, { a: 3, b: 1, emojiA: '🍇', emojiB: '🍇' },
+            { a: 2, b: 3, emojiA: '🍎', emojiB: '🍊' }, { a: 3, b: 2, emojiA: '🍩', emojiB: '🍩' },
+            { a: 1, b: 4, emojiA: '🍪', emojiB: '🍪' }, { a: 4, b: 1, emojiA: '🍒', emojiB: '🍒' },
+            { a: 3, b: 3, emojiA: '🐱', emojiB: '🐶' }, { a: 2, b: 4, emojiA: '🌸', emojiB: '🌸' },
+            { a: 4, b: 2, emojiA: '🚗', emojiB: '🚕' }, { a: 1, b: 5, emojiA: '🎈', emojiB: '🎈' },
+            { a: 5, b: 1, emojiA: '🐟', emojiB: '🐟' }, { a: 3, b: 4, emojiA: '🍓', emojiB: '🍑' },
+            { a: 4, b: 3, emojiA: '🐥', emojiB: '🐥' }, { a: 2, b: 5, emojiA: '⭐', emojiB: '🌙' },
+            { a: 5, b: 2, emojiA: '🍙', emojiB: '🍙' }, { a: 1, b: 6, emojiA: '🍀', emojiB: '🍀' },
+            { a: 6, b: 1, emojiA: '🍄', emojiB: '🍄' }, { a: 4, b: 4, emojiA: '🍉', emojiB: '🍈' },
+            { a: 3, b: 5, emojiA: '🐰', emojiB: '🐻' }, { a: 5, b: 3, emojiA: '🍦', emojiB: '🍦' },
+            { a: 2, b: 6, emojiA: '🐢', emojiB: '🐸' }, { a: 6, b: 2, emojiA: '🐞', emojiB: '🐞' },
+            { a: 1, b: 7, emojiA: '🥕', emojiB: '🥕' }, { a: 7, b: 1, emojiA: '🌽', emojiB: '🌽' },
+            { a: 4, b: 5, emojiA: '🍩', emojiB: '🍪' }, { a: 5, b: 4, emojiA: '🍎', emojiB: '🍌' },
+            { a: 3, b: 6, emojiA: '🎈', emojiB: '🎁' }, { a: 6, b: 3, emojiA: '🌸', emojiB: '🌻' },
+            { a: 5, b: 5, emojiA: '⭐', emojiB: '⭐' }, { a: 4, b: 6, emojiA: '🍓', emojiB: '🍇' },
+            { a: 3, b: 7, emojiA: '🐟', emojiB: '🐙' }, { a: 2, b: 8, emojiA: '🚗', emojiB: '🚌' }
+        ];
+
+        let currentAddStage = 0;
+        let addItems = [];
+        let addPlates = {};
+        let addPhase = 'gather'; // 'gather' | 'answer'
+        let addChoices = [];
+        let addDraggingItem = null;
+        let addDragStart = { x: 0, y: 0 };
+        let addDragMoved = false;
+        let addTapCountIdx = 0;
+
+        function initAddStage(stageIdx) {
+            currentAddStage = ((stageIdx % ADD_STAGES.length) + ADD_STAGES.length) % ADD_STAGES.length;
+            const st = ADD_STAGES[currentAddStage];
+            document.getElementById('add-stage-label').textContent = `${currentAddStage + 1} / ${ADD_STAGES.length}`;
+            document.getElementById('stage-clear-modal').classList.add('hidden');
+
+            addPhase = 'gather';
+            addDraggingItem = null;
+            addTapCountIdx = 0;
+            setGuideText('2つの おさらから まんなかの おさらへ あつめよう！');
+
+            const padX = Math.max(16, canvasWidth * 0.05);
+            const sideW = Math.min((canvasWidth - padX * 2 - 28) / 2, 260);
+            const sideH = Math.min(canvasHeight * 0.32, 165);
+            const topY = Math.max(66, canvasHeight * 0.16) + sideH / 2;
+
+            const leftCx = canvasWidth / 2 - sideW / 2 - Math.min(20, canvasWidth * 0.03);
+            const rightCx = canvasWidth / 2 + sideW / 2 + Math.min(20, canvasWidth * 0.03);
+
+            const centerW = Math.min(canvasWidth * 0.90, 500);
+            const centerH = Math.min(canvasHeight * 0.34, 190);
+            const centerY = Math.min(canvasHeight - centerH / 2 - 20, topY + sideH / 2 + 24 + centerH / 2);
+
+            addPlates = {
+                left:   { x: leftCx, y: topY, w: sideW, h: sideH },
+                right:  { x: rightCx, y: topY, w: sideW, h: sideH },
+                center: { x: canvasWidth / 2, y: centerY, w: centerW, h: centerH }
+            };
+
+            addItems = [];
+            const leftSlots = computePlateSlots(leftCx, topY, sideW, sideH, st.a);
+            leftSlots.forEach((p, i) => {
+                addItems.push({ id: i, from: 'left', emoji: st.emojiA, x: p.x, y: p.y, homeX: p.x, homeY: p.y, targetX: p.x, targetY: p.y, gathered: false, bounce: 0 });
+            });
+            const rightSlots = computePlateSlots(rightCx, topY, sideW, sideH, st.b);
+            rightSlots.forEach((p, i) => {
+                addItems.push({ id: st.a + i, from: 'right', emoji: st.emojiB, x: p.x, y: p.y, homeX: p.x, homeY: p.y, targetX: p.x, targetY: p.y, gathered: false, bounce: 0 });
+            });
+
+            // 答え選択肢ボタンを事前計算
+            const total = st.a + st.b;
+            const vals = makeNumberChoices(total, 2, 10);
+            const btnW = Math.min(104, (canvasWidth * 0.84 - 32) / 3);
+            const btnH = Math.min(72, Math.max(54, canvasHeight * 0.11));
+            const btnY = Math.min(canvasHeight - btnH / 2 - 14, centerY + centerH / 2 + btnH / 2 + 12);
+            const btnGap = Math.min(24, canvasWidth * 0.04);
+            const totalW = btnW * 3 + btnGap * 2;
+            const colors = ['#FB7185', '#F59E0B', '#38BDF8'];
+            addChoices = vals.map((v, idx) => ({
+                value: v,
+                x: canvasWidth / 2 - totalW / 2 + btnW / 2 + idx * (btnW + btnGap),
+                y: btnY,
+                w: btnW,
+                h: btnH,
+                color: colors[idx],
+                shake: 0,
+                wrongFlash: 0
+            }));
+        }
+
+        function moveAddItemToCenter(item) {
+            if (item.gathered) return;
+            item.gathered = true;
+            const st = ADD_STAGES[currentAddStage];
+            const gatheredCount = addItems.filter(it => it.gathered).length;
+            const allSlots = computePlateSlots(addPlates.center.x, addPlates.center.y, addPlates.center.w, addPlates.center.h, st.a + st.b);
+            const slot = allSlots[gatheredCount - 1];
+            item.targetX = slot.x;
+            item.targetY = slot.y;
+            item.bounce = 1;
+            playGentleNote((gatheredCount - 1) % PENTATONIC_NOTES.length);
+            spawnSparkles(slot.x, slot.y, '#FB7185', 8);
+
+            if (gatheredCount === st.a + st.b) {
+                addPhase = 'answer';
+                addTapCountIdx = 0;
+                // 答えボタンが中央お皿と重ならないように位置を調整
+                const cPlate = addPlates.center;
+                const btnH = addChoices[0].h;
+                const neededBottom = cPlate.y + cPlate.h / 2 + btnH + 22;
+                if (neededBottom > canvasHeight) {
+                    const newCenterY = canvasHeight - btnH - 22 - cPlate.h / 2;
+                    cPlate.targetY = newCenterY;
+                    const reSlots = computePlateSlots(cPlate.x, newCenterY, cPlate.w, cPlate.h, st.a + st.b);
+                    addItems.forEach((it, idx) => {
+                        it.targetX = reSlots[idx].x;
+                        it.targetY = reSlots[idx].y;
+                    });
+                    addChoices.forEach(b => { b.y = canvasHeight - btnH / 2 - 14; });
+                }
+                setGuideText('ぜんぶで いくつに なったかな？ さわって かぞえてね！');
+                playSnapSound();
+            }
+        }
+
+        function gatherAllAddItems() {
+            ensureAudioStarted();
+            const remaining = addItems.filter(it => !it.gathered);
+            if (remaining.length === 0) return;
+            remaining.forEach((it, idx) => {
+                setTimeout(() => moveAddItemToCenter(it), idx * 95);
+            });
+        }
+
+        function updateAndDrawAddGame() {
+            ctx.fillStyle = '#FFF1F2';
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+            const st = ADD_STAGES[currentAddStage];
+            const leftRem = addItems.filter(it => it.from === 'left' && !it.gathered).length;
+            const rightRem = addItems.filter(it => it.from === 'right' && !it.gathered).length;
+            const gathered = addItems.filter(it => it.gathered).length;
+
+            if (addPlates.center.targetY !== undefined) {
+                addPlates.center.y += (addPlates.center.targetY - addPlates.center.y) * 0.16;
+            }
+
+            // 上の2つのお皿
+            drawPlate(addPlates.left.x, addPlates.left.y, addPlates.left.w, addPlates.left.h, '#FFFFFF', '#FDA4AF', `ひだり：${st.a} こ`, '#E11D48');
+            drawPlate(addPlates.right.x, addPlates.right.y, addPlates.right.w, addPlates.right.h, '#FFFFFF', '#FCD34D', `みぎ：${st.b} こ`, '#D97706');
+
+            // まとめる矢印サイン（まだ集めている途中）
+            if (addPhase === 'gather') {
+                const arrowY = (addPlates.left.y + addPlates.left.h / 2 + addPlates.center.y - addPlates.center.h / 2) / 2;
+                ctx.save();
+                ctx.fillStyle = '#FB7185';
+                ctx.font = '900 22px "Zen Maru Gothic", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const bob = Math.sin(Date.now() * 0.008) * 3;
+                ctx.fillText('↓', addPlates.left.x, arrowY + bob);
+                ctx.fillText('↓', addPlates.right.x, arrowY + bob);
+                ctx.restore();
+            }
+
+            // 大きな「まとめるお皿」
+            const centerLabel = addPhase === 'answer'
+                ? `${st.a} と ${st.b} を あわせると… いくつ？`
+                : `ぜんぶ あつめよう！（いま ${gathered} こ）`;
+            drawPlate(addPlates.center.x, addPlates.center.y, addPlates.center.w, addPlates.center.h, '#FFFFFF', '#FB7185', centerLabel, '#BE123C');
+
+            // 中央が空の時のヒント表示
+            if (leftRem + rightRem > 0 && gathered === 0) {
+                ctx.save();
+                ctx.fillStyle = '#FECDD3';
+                ctx.font = '700 18px "Zen Maru Gothic", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('ここに ゆびで いれてね！', addPlates.center.x, addPlates.center.y);
+                ctx.restore();
+            }
+
+            // 具体物を描画（ドラッグ中を最前面に）
+            const ordered = [...addItems].sort((a, b) => (a === addDraggingItem ? 1 : (b === addDraggingItem ? -1 : 0)));
+            const emojiSize = Math.max(22, Math.min(addPlates.center.w * 0.09, 40));
+            ctx.font = `${emojiSize}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            ordered.forEach(it => {
+                if (it !== addDraggingItem) {
+                    it.x += (it.targetX - it.x) * 0.22;
+                    it.y += (it.targetY - it.y) * 0.22;
+                }
+                if (it.bounce > 0.01) it.bounce *= 0.84;
+                else it.bounce = 0;
+
+                const s = (it === addDraggingItem ? 1.28 : 1.0) + it.bounce * 0.35;
+                ctx.save();
+                ctx.translate(it.x, it.y - it.bounce * 10);
+                ctx.scale(s, s);
+                ctx.fillText(it.emoji, 0, 0);
+                ctx.restore();
+            });
+
+            // ステップ2：答えの数字ボタンを表示
+            if (addPhase === 'answer') {
+                drawChoiceButtons(addChoices);
+            }
+        }
+
+
+        /**
+         * ====================================================================
+         * 新設モード：わける（1つの数を2つに分ける・ひきざん的 / 全36ステージ）
+         * ====================================================================
+         */
+        const ANIMAL_PAIRS = [
+            ['🐰', '🐻'], ['🐶', '🐱'], ['🐼', '🐨'], ['🐸', '🐥'], ['🐧', '🦊'], ['🦁', '🐯']
+        ];
+        const SUB_STAGES = [
+            { total: 2, giveLeft: 1, emoji: '🍎', mode: 'half' },
+            { total: 3, giveLeft: 1, emoji: '🍓', mode: 'sub' },
+            { total: 3, giveLeft: 2, emoji: '🍊', mode: 'sub' },
+            { total: 4, giveLeft: 2, emoji: '🍪', mode: 'half' },
+            { total: 4, giveLeft: 1, emoji: '🍌', mode: 'sub' },
+            { total: 4, giveLeft: 3, emoji: '🍩', mode: 'sub' },
+            { total: 5, giveLeft: 2, emoji: '🍒', mode: 'sub' },
+            { total: 5, giveLeft: 3, emoji: '🍇', mode: 'sub' },
+            { total: 5, giveLeft: 1, emoji: '⭐', mode: 'sub' },
+            { total: 5, giveLeft: 4, emoji: '🍑', mode: 'sub' },
+            { total: 6, giveLeft: 3, emoji: '🍎', mode: 'half' },
+            { total: 6, giveLeft: 2, emoji: '🍓', mode: 'sub' },
+            { total: 6, giveLeft: 4, emoji: '🍊', mode: 'sub' },
+            { total: 6, giveLeft: 1, emoji: '🎈', mode: 'sub' },
+            { total: 6, giveLeft: 5, emoji: '🌸', mode: 'sub' },
+            { total: 7, giveLeft: 2, emoji: '🐟', mode: 'sub' },
+            { total: 7, giveLeft: 3, emoji: '🍙', mode: 'sub' },
+            { total: 7, giveLeft: 4, emoji: '🍪', mode: 'sub' },
+            { total: 7, giveLeft: 5, emoji: '🍌', mode: 'sub' },
+            { total: 7, giveLeft: 1, emoji: '🐥', mode: 'sub' },
+            { total: 8, giveLeft: 4, emoji: '🍉', mode: 'half' },
+            { total: 8, giveLeft: 2, emoji: '🍇', mode: 'sub' },
+            { total: 8, giveLeft: 3, emoji: '🍩', mode: 'sub' },
+            { total: 8, giveLeft: 5, emoji: '⭐', mode: 'sub' },
+            { total: 8, giveLeft: 6, emoji: '🍦', mode: 'sub' },
+            { total: 9, giveLeft: 3, emoji: '🍒', mode: 'sub' },
+            { total: 9, giveLeft: 4, emoji: '🍎', mode: 'sub' },
+            { total: 9, giveLeft: 5, emoji: '🍓', mode: 'sub' },
+            { total: 9, giveLeft: 2, emoji: 'CAR', altEmoji: '🚗', mode: 'sub' },
+            { total: 9, giveLeft: 6, emoji: '🌸', mode: 'sub' },
+            { total: 10, giveLeft: 5, emoji: '🍊', mode: 'half' },
+            { total: 10, giveLeft: 2, emoji: '🍪', mode: 'sub' },
+            { total: 10, giveLeft: 3, emoji: '🎈', mode: 'sub' },
+            { total: 10, giveLeft: 4, emoji: '🍌', mode: 'sub' },
+            { total: 10, giveLeft: 6, emoji: '🐟', mode: 'sub' },
+            { total: 10, giveLeft: 7, emoji: '⭐', mode: 'sub' }
+        ].map((item, idx) => ({
+            total: item.total,
+            giveLeft: item.giveLeft,
+            emoji: item.altEmoji || item.emoji,
+            mode: item.mode,
+            leftAnimal: ANIMAL_PAIRS[idx % ANIMAL_PAIRS.length][0],
+            rightAnimal: ANIMAL_PAIRS[idx % ANIMAL_PAIRS.length][1]
+        }));
+
+        let currentSubStage = 0;
+        let subItems = [];
+        let subPlates = {};
+        let subPhase = 'split'; // 'split' | 'answer'
+        let subChoices = [];
+        let subDraggingItem = null;
+        let subDragStart = { x: 0, y: 0 };
+        let subDragMoved = false;
+        let subTapCountIdx = 0;
+        let subWarnTimer = 0;
+        let subWarnText = '';
+
+        function initSubStage(stageIdx) {
+            currentSubStage = ((stageIdx % SUB_STAGES.length) + SUB_STAGES.length) % SUB_STAGES.length;
+            const st = SUB_STAGES[currentSubStage];
+            document.getElementById('sub-stage-label').textContent = `${currentSubStage + 1} / ${SUB_STAGES.length}`;
+            document.getElementById('stage-clear-modal').classList.add('hidden');
+
+            subPhase = 'split';
+            subDraggingItem = null;
+            subTapCountIdx = 0;
+            subWarnTimer = 0;
+
+            if (st.mode === 'half') {
+                setGuideText(`${st.leftAnimal}と ${st.rightAnimal}に おなじ かずずつ わけよう！`);
+            } else {
+                setGuideText(`まず ${st.leftAnimal}に ${st.giveLeft}こ わたそう！`);
+            }
+
+            const topW = Math.min(canvasWidth * 0.90, 480);
+            const topH = Math.min(canvasHeight * 0.30, 165);
+            const topY = Math.max(66, canvasHeight * 0.14) + topH / 2;
+
+            const padX = Math.max(14, canvasWidth * 0.04);
+            const sideW = Math.min((canvasWidth - padX * 2 - 24) / 2, 260);
+            const sideH = Math.min(canvasHeight * 0.33, 175);
+            const sideY = Math.min(canvasHeight - sideH / 2 - 18, topY + topH / 2 + 30 + sideH / 2);
+
+            const leftCx = canvasWidth / 2 - sideW / 2 - Math.min(18, canvasWidth * 0.03);
+            const rightCx = canvasWidth / 2 + sideW / 2 + Math.min(18, canvasWidth * 0.03);
+
+            subPlates = {
+                top:   { x: canvasWidth / 2, y: topY, w: topW, h: topH },
+                left:  { x: leftCx, y: sideY, w: sideW, h: sideH },
+                right: { x: rightCx, y: sideY, w: sideW, h: sideH }
+            };
+
+            subItems = [];
+            const topSlots = computePlateSlots(subPlates.top.x, subPlates.top.y, subPlates.top.w, subPlates.top.h, st.total);
+            topSlots.forEach((p, i) => {
+                subItems.push({ id: i, zone: 'top', emoji: st.emoji, x: p.x, y: p.y, homeX: p.x, homeY: p.y, targetX: p.x, targetY: p.y, bounce: 0 });
+            });
+
+            const answer = st.total - st.giveLeft;
+            const vals = makeNumberChoices(answer, 1, 9);
+            const btnW = Math.min(104, (canvasWidth * 0.84 - 32) / 3);
+            const btnH = Math.min(72, Math.max(54, canvasHeight * 0.11));
+            const btnY = canvasHeight - btnH / 2 - 14;
+            const btnGap = Math.min(24, canvasWidth * 0.04);
+            const totalW = btnW * 3 + btnGap * 2;
+            const colors = ['#A78BFA', '#F472B6', '#34D399'];
+            subChoices = vals.map((v, idx) => ({
+                value: v,
+                x: canvasWidth / 2 - totalW / 2 + btnW / 2 + idx * (btnW + btnGap),
+                y: btnY,
+                w: btnW,
+                h: btnH,
+                color: colors[idx],
+                shake: 0,
+                wrongFlash: 0
+            }));
+        }
+
+        function layoutSubPlateItems(zone) {
+            const plate = subPlates[zone];
+            const items = subItems.filter(it => it.zone === zone);
+            const slots = computePlateSlots(plate.x, plate.y, plate.w, plate.h, items.length);
+            items.forEach((it, i) => {
+                it.targetX = slots[i].x;
+                it.targetY = slots[i].y;
+            });
+        }
+
+        function moveSubItemTo(item, targetZone) {
+            if (item.zone !== 'top') return false;
+            const st = SUB_STAGES[currentSubStage];
+            const leftCount = subItems.filter(it => it.zone === 'left').length;
+            const rightCount = subItems.filter(it => it.zone === 'right').length;
+
+            if (st.mode === 'half') {
+                const limit = st.total / 2;
+                if (targetZone === 'left' && leftCount >= limit) {
+                    subWarnText = `${st.rightAnimal}にも わたそう！`;
+                    subWarnTimer = 60;
+                    playSoftTryAgainSound();
+                    return false;
+                }
+                if (targetZone === 'right' && rightCount >= limit) {
+                    subWarnText = `${st.leftAnimal}にも わたそう！`;
+                    subWarnTimer = 60;
+                    playSoftTryAgainSound();
+                    return false;
+                }
+            } else {
+                // ひきざん的モード：指定数までは左、残りは右へ
+                if (targetZone === 'left' && leftCount >= st.giveLeft) {
+                    subWarnText = `のこりは ${st.rightAnimal}に わたそう！`;
+                    subWarnTimer = 60;
+                    playSoftTryAgainSound();
+                    return false;
+                }
+                if (targetZone === 'right' && leftCount < st.giveLeft) {
+                    subWarnText = `まず ${st.leftAnimal}に ${st.giveLeft}こ わたそう！`;
+                    subWarnTimer = 60;
+                    playSoftTryAgainSound();
+                    return false;
+                }
+            }
+
+            item.zone = targetZone;
+            item.bounce = 1;
+            layoutSubPlateItems('left');
+            layoutSubPlateItems('right');
+            layoutSubPlateItems('top');
+
+            const newLeft = subItems.filter(it => it.zone === 'left').length;
+            const newRight = subItems.filter(it => it.zone === 'right').length;
+            const newTop = subItems.filter(it => it.zone === 'top').length;
+
+            const countNote = targetZone === 'left' ? newLeft - 1 : newRight - 1;
+            playGentleNote(countNote % PENTATONIC_NOTES.length);
+            spawnSparkles(subPlates[targetZone].x, subPlates[targetZone].y, '#A78BFA', 8);
+
+            if (newTop === 0) {
+                subPhase = 'answer';
+                subTapCountIdx = 0;
+                // 答えボタンを下に確保するスペース調整
+                const btnH = subChoices[0].h;
+                const sideH = subPlates.left.h;
+                if (subPlates.left.y + sideH / 2 + btnH + 20 > canvasHeight) {
+                    const newSideY = canvasHeight - btnH - 22 - sideH / 2;
+                    subPlates.left.targetY = newSideY;
+                    subPlates.right.targetY = newSideY;
+                }
+                if (st.mode === 'half') {
+                    setGuideText('ひとり いくつずつに なったかな？');
+                } else {
+                    setGuideText(`${st.rightAnimal}には いくつ いったかな？ さわって かぞえてね！`);
+                }
+                playSnapSound();
+            } else if (st.mode === 'sub' && newLeft === st.giveLeft) {
+                setGuideText(`${st.leftAnimal}に ${st.giveLeft}こ わたせたね！ のこりは ${st.rightAnimal}へ！`);
+            }
+            return true;
+        }
+
+        function autoDistributeSubOne() {
+            ensureAudioStarted();
+            const topItem = subItems.find(it => it.zone === 'top');
+            if (!topItem) return;
+            const st = SUB_STAGES[currentSubStage];
+            const leftCount = subItems.filter(it => it.zone === 'left').length;
+            const rightCount = subItems.filter(it => it.zone === 'right').length;
+            let dest = 'left';
+            if (st.mode === 'half') {
+                dest = leftCount <= rightCount ? 'left' : 'right';
+            } else {
+                dest = leftCount < st.giveLeft ? 'left' : 'right';
+            }
+            moveSubItemTo(topItem, dest);
+        }
+
+        function updateAndDrawSubGame() {
+            ctx.fillStyle = '#F5F3FF';
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+            const st = SUB_STAGES[currentSubStage];
+            const leftCount = subItems.filter(it => it.zone === 'left').length;
+            const rightCount = subItems.filter(it => it.zone === 'right').length;
+            const topCount = subItems.filter(it => it.zone === 'top').length;
+
+            if (subPlates.left.targetY !== undefined) {
+                subPlates.left.y += (subPlates.left.targetY - subPlates.left.y) * 0.18;
+                subPlates.right.y += (subPlates.right.targetY - subPlates.right.y) * 0.18;
+                layoutSubPlateItems('left');
+                layoutSubPlateItems('right');
+            }
+
+            // 上のお皿（はじめに あった数）
+            drawPlate(subPlates.top.x, subPlates.top.y, subPlates.top.w, subPlates.top.h, '#FFFFFF', '#C4B5FD', `はじめ：${st.total} こ（のこり ${topCount} こ）`, '#6D28D9');
+
+            // 矢印ガイド（まだ分ける途中）
+            if (subPhase === 'split') {
+                const wantLeft = st.mode === 'half' ? (leftCount < st.total / 2) : (leftCount < st.giveLeft);
+                const wantRight = st.mode === 'half' ? (rightCount < st.total / 2) : (leftCount >= st.giveLeft);
+                const ay = (subPlates.top.y + subPlates.top.h / 2 + subPlates.left.y - subPlates.left.h / 2) / 2;
+                const bob = Math.sin(Date.now() * 0.008) * 3;
+                ctx.save();
+                ctx.font = '900 22px "Zen Maru Gothic", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                if (wantLeft) {
+                    ctx.fillStyle = '#8B5CF6';
+                    ctx.fillText('↓', subPlates.left.x, ay + bob);
+                }
+                if (wantRight) {
+                    ctx.fillStyle = '#EC4899';
+                    ctx.fillText('↓', subPlates.right.x, ay + bob);
+                }
+                ctx.restore();
+            }
+
+            // 左のお皿・右のお皿（動物アイコン付き）
+            const leftLabel = st.mode === 'half'
+                ? `${st.leftAnimal}（はんぶんこ）`
+                : `${st.leftAnimal}に ${st.giveLeft} こ（いま ${leftCount} こ）`;
+            const rightLabel = st.mode === 'half'
+                ? `${st.rightAnimal}（はんぶんこ）`
+                : `${st.rightAnimal}（のこり いくつ？）`;
+
+            drawPlate(subPlates.left.x, subPlates.left.y, subPlates.left.w, subPlates.left.h, '#FFFFFF', '#A78BFA', leftLabel, '#6D28D9');
+            drawPlate(subPlates.right.x, subPlates.right.y, subPlates.right.w, subPlates.right.h, '#FFFFFF', '#F9A8D4', rightLabel, '#BE185D');
+
+            // 全部分け終わったら上の皿に「空っぽ！」と小さく表示
+            if (topCount === 0) {
+                ctx.save();
+                ctx.fillStyle = '#C4B5FD';
+                ctx.font = '900 20px "Zen Maru Gothic", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('ぜんぶ わけられたね！', subPlates.top.x, subPlates.top.y);
+                ctx.restore();
+            }
+
+            // 具体物を描画
+            const ordered = [...subItems].sort((a, b) => (a === subDraggingItem ? 1 : (b === subDraggingItem ? -1 : 0)));
+            const emojiSize = Math.max(22, Math.min(subPlates.left.w * 0.16, 38));
+            ctx.font = `${emojiSize}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            ordered.forEach(it => {
+                if (it !== subDraggingItem) {
+                    it.x += (it.targetX - it.x) * 0.22;
+                    it.y += (it.targetY - it.y) * 0.22;
+                }
+                if (it.bounce > 0.01) it.bounce *= 0.84;
+                else it.bounce = 0;
+
+                const s = (it === subDraggingItem ? 1.28 : 1.0) + it.bounce * 0.35;
+                ctx.save();
+                ctx.translate(it.x, it.y - it.bounce * 10);
+                ctx.scale(s, s);
+                ctx.fillText(it.emoji, 0, 0);
+                ctx.restore();
+            });
+
+            // 優しい誘導メッセージ
+            if (subWarnTimer > 0) {
+                subWarnTimer--;
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, subWarnTimer / 18);
+                ctx.fillStyle = '#7C3AED';
+                ctx.beginPath();
+                ctx.roundRect(canvasWidth / 2 - 130, subPlates.top.y - 20, 260, 40, 20);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 15px "Zen Maru Gothic", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(subWarnText, canvasWidth / 2, subPlates.top.y);
+                ctx.restore();
+            }
+
+            if (subPhase === 'answer') {
+                drawChoiceButtons(subChoices);
+            }
+        }
+
+
+        /**
+         * ====================================================================
+         * モード2：おおきな ずけいパズル（回転あり・11〜17ピース・全36ステージ）
+         * 大きな基本図形を回転・移動させて1つの大きな絵を完成させる
+         * ====================================================================
+         */
+        // 基本図形のライブラリ（symmetry: 0=全方向OK, 90=90度対称, 180=180度対称, 360=向きの一致が必須）
+        const GEO_SHAPES = {
+            sq1:       { kind: 'poly', pts: [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], symmetry: 90 },
+            rect2x1:   { kind: 'poly', pts: [[-1.0, -0.5], [1.0, -0.5], [1.0, 0.5], [-1.0, 0.5]], symmetry: 180 },
+            tri_iso_1: { kind: 'poly', pts: [[0, -0.5], [0.5, 0.5], [-0.5, 0.5]], symmetry: 360 },
+            tri_iso_2: { kind: 'poly', pts: [[0, -0.5], [1.0, 0.5], [-1.0, 0.5]], symmetry: 360 },
+            // 左下が直角の1x1直角三角形（0°:左下, 90°:左上, 180°:右上, 270°:右下）
+            tri_rt_1:  { kind: 'poly', pts: [[-0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], symmetry: 360 },
+            trap:      { kind: 'poly', pts: [[-0.5, -0.5], [0.5, -0.5], [1.0, 0.5], [-1.0, 0.5]], symmetry: 360 },
+            diamond:   { kind: 'poly', pts: [[0, -0.5], [0.5, 0], [0, 0.5], [-0.5, 0]], symmetry: 180 },
+            semi:      { kind: 'semi', r: 0.5, symmetry: 360 },
+            circle:    { kind: 'circle', r: 0.45, symmetry: 0 },
+            circle_sm: { kind: 'circle', r: 0.33, symmetry: 0 }
+        };
+
         const PUZZLE_STAGES = [
             {
-                name: 'おおきな おうち',
+                name: 'おおきな おしろ', spanX: 5.4, spanY: 4.4,
                 pieces: [
-                    // やね（大きな二等辺三角形）
-                    { key: 'roof', color: '#FF6B6B', x: 0, y: -0.95, shape: { kind: 'poly', pts: [[0, -0.85], [1.35, 0.35], [-1.35, 0.35]] } },
-                    // かべ（大きな正方形）
-                    { key: 'wall', color: '#FFD166', x: 0, y: 0.4, shape: { kind: 'poly', pts: [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]] } },
-                    // ドア（長方形）
-                    { key: 'door', color: '#4ECDC4', x: 0, y: 0.9, shape: { kind: 'poly', pts: [[-0.38, -0.5], [0.38, -0.5], [0.38, 0.5], [-0.38, 0.5]] } }
+                    { shapeKey: 'rect2x1', color: '#FBBF24', x: -2.0, y: 0.5, rot: 90 },
+                    { shapeKey: 'tri_iso_1', color: '#EF4444', x: -2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#FBBF24', x: 2.0, y: 0.5, rot: 90 },
+                    { shapeKey: 'tri_iso_1', color: '#EF4444', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: -1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#92400E', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: 1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#60A5FA', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#F59E0B', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_iso_2', color: '#F43F5E', x: 0.0, y: -2.0, rot: 0 }
                 ]
             },
             {
-                name: 'うみの ヨット',
+                name: 'ながい きしゃポッポ', spanX: 7.0, spanY: 4.0,
                 pieces: [
-                    // 大きな帆（右向きの直角三角形）
-                    { key: 'sail_big', color: '#38BDF8', x: 0.35, y: -0.55, shape: { kind: 'poly', pts: [[-0.25, -1.15], [1.1, 0.85], [-0.25, 0.85]] } },
-                    // 小さな帆（左向きの直角三角形）
-                    { key: 'sail_small', color: '#FACC15', x: -0.45, y: -0.35, shape: { kind: 'poly', pts: [[0.35, -0.75], [0.35, 0.65], [-0.85, 0.65]] } },
-                    // 船体（台形）
-                    { key: 'hull', color: '#F97316', x: 0, y: 0.8, shape: { kind: 'poly', pts: [[-1.45, -0.4], [1.45, -0.4], [1.0, 0.45], [-1.0, 0.45]] } }
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: -3.0, y: 0.5, rot: 270 },
+                    { shapeKey: 'rect2x1', color: '#3B82F6', x: -1.5, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#475569', x: -2.0, y: -0.5, rot: 0 },
+                    { shapeKey: 'circle', color: '#CBD5E1', x: -2.0, y: -1.45, rot: 0 },
+                    { shapeKey: 'sq1', color: '#2563EB', x: 0.0, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: 0.0, y: -0.5, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#EF4444', x: 0.0, y: -1.5, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#10B981', x: 1.7, y: 0.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: 1.2, y: -0.5, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: 2.2, y: -0.5, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: -2.0, y: 1.45, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: -0.8, y: 1.45, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: 1.1, y: 1.45, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: 2.3, y: 1.45, rot: 0 }
                 ]
             },
             {
-                name: 'うちゅう ロケット',
+                name: 'うちゅう ロケット', spanX: 5.8, spanY: 5.4,
                 pieces: [
-                    // 先端（三角形）
-                    { key: 'nose', color: '#EF4444', x: 0, y: -1.35, shape: { kind: 'poly', pts: [[0, -0.65], [0.65, 0.45], [-0.65, 0.45]] } },
-                    // 胴体（縦長の長方形）
-                    { key: 'body', color: '#60A5FA', x: 0, y: 0.05, shape: { kind: 'poly', pts: [[-0.65, -0.95], [0.65, -0.95], [0.65, 0.95], [-0.65, 0.95]] } },
-                    // 左の羽（直角三角形）
-                    { key: 'fin_l', color: '#F59E0B', x: -0.95, y: 0.6, shape: { kind: 'poly', pts: [[0.3, -0.55], [0.3, 0.45], [-0.55, 0.45]] } },
-                    // 右の羽（直角三角形）
-                    { key: 'fin_r', color: '#F59E0B', x: 0.95, y: 0.6, shape: { kind: 'poly', pts: [[-0.3, -0.55], [0.55, 0.45], [-0.3, 0.45]] } }
+                    { shapeKey: 'tri_iso_2', color: '#EF4444', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#60A5FA', x: -0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#60A5FA', x: 0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#93C5FD', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#3B82F6', x: -0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#3B82F6', x: 0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: -1.5, y: 0.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: -1.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: -1.5, y: 2.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: 1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 1.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: 1.5, y: 2.0, rot: 90 },
+                    { shapeKey: 'tri_iso_1', color: '#F97316', x: -0.5, y: 2.0, rot: 180 },
+                    { shapeKey: 'tri_iso_1', color: '#F97316', x: 0.5, y: 2.0, rot: 180 },
+                    { shapeKey: 'circle', color: '#FDE047', x: 2.2, y: -1.7, rot: 0 }
                 ]
             },
             {
-                name: 'およぐ おさかな',
+                name: 'おおきな おさかな', spanX: 7.4, spanY: 4.4,
                 pieces: [
-                    // からだ（大きなひし形）
-                    { key: 'fish_body', color: '#34D399', x: -0.25, y: 0, shape: { kind: 'poly', pts: [[0, -1.05], [1.15, 0], [0, 1.05], [-1.15, 0]] } },
-                    // しっぽ（大きな三角形）
-                    { key: 'fish_tail', color: '#F472B6', x: 1.35, y: 0, shape: { kind: 'poly', pts: [[-0.45, 0], [0.55, -0.8], [0.55, 0.8]] } },
-                    // うえのひれ（三角形）
-                    { key: 'fin_top', color: '#FBBF24', x: -0.2, y: -1.15, shape: { kind: 'poly', pts: [[-0.4, 0.4], [0.45, 0.4], [0.15, -0.35]] } },
-                    // したのひれ（三角形）
-                    { key: 'fin_bot', color: '#FBBF24', x: -0.2, y: 1.15, shape: { kind: 'poly', pts: [[-0.4, -0.4], [0.45, -0.4], [0.15, 0.35]] } }
+                    { shapeKey: 'tri_rt_1', color: '#34D399', x: -2.0, y: -0.5, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#34D399', x: -2.0, y: 0.5, rot: 180 },
+                    { shapeKey: 'sq1', color: '#10B981', x: -1.0, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#10B981', x: -1.0, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#34D399', x: 0.0, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#34D399', x: 0.0, y: 0.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#059669', x: 1.0, y: -0.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#059669', x: 1.0, y: 0.5, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: -1.0, y: -1.5, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: 0.0, y: -1.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: -1.0, y: 1.5, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: 0.0, y: 1.5, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#F472B6', x: 2.0, y: -0.5, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#F472B6', x: 2.0, y: 0.5, rot: 180 },
+                    { shapeKey: 'circle', color: '#38BDF8', x: -2.9, y: -0.8, rot: 0 },
+                    { shapeKey: 'circle', color: '#7DD3FC', x: -3.2, y: -1.7, rot: 0 }
                 ]
             },
             {
-                name: 'はたらく トラック',
+                name: 'かわいい おうち', spanX: 5.0, spanY: 5.6,
                 pieces: [
-                    // 荷台（大きな長方形）
-                    { key: 'cargo', color: '#6366F1', x: -0.5, y: -0.15, shape: { kind: 'poly', pts: [[-1.15, -0.75], [1.15, -0.75], [1.15, 0.75], [-1.15, 0.75]] } },
-                    // 運転席（正方形）
-                    { key: 'cab', color: '#FB7185', x: 1.15, y: 0.1, shape: { kind: 'poly', pts: [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]] } },
-                    // 後ろタイヤ（まる）
-                    { key: 'wheel', color: '#334155', x: -0.95, y: 0.85, shape: { kind: 'circle', r: 0.46 } },
-                    // 前タイヤ（まる）
-                    { key: 'wheel', color: '#334155', x: 1.05, y: 0.85, shape: { kind: 'circle', r: 0.46 } }
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: -1.5, y: -1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: -0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: 0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: 1.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#92400E', x: 1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'circle', color: '#CBD5E1', x: 1.0, y: -2.9, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE68A', x: -1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: -0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE68A', x: 0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: 1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#FCD34D', x: -1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#B45309', x: 0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FCD34D', x: 1.5, y: 1.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'おおきな ヨット', spanX: 7.0, spanY: 5.4,
+                pieces: [
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: -2.5, y: 1.0, rot: 180 },
+                    { shapeKey: 'rect2x1', color: '#F87171', x: -1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#F87171', x: 1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: 2.5, y: 1.0, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#FFFFFF', x: 0.5, y: -2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#E0F2FE', x: 0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FFFFFF', x: 1.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#BAE6FD', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FFFFFF', x: 2.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FDE047', x: -0.5, y: -1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#FEF08A', x: -0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FDE047', x: -1.5, y: 0.0, rot: 270 },
+                    { shapeKey: 'circle', color: '#F59E0B', x: -2.2, y: -2.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'ダンプカー', spanX: 7.0, spanY: 4.8,
+                pieces: [
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: -2.5, y: 0.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: -1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: -1.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'semi', color: '#EF4444', x: -1.5, y: -1.75, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#D97706', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#D97706', x: 2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#F59E0B', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#F59E0B', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'trap', color: '#92400E', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'trap', color: '#78350F', x: 2.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: -1.7, y: 0.95, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: 0.4, y: 0.95, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: 2.2, y: 0.95, rot: 0 }
+                ]
+            },
+            {
+                name: 'おおきな ちょうちょ', spanX: 6.0, spanY: 5.2,
+                pieces: [
+                    { shapeKey: 'circle', color: '#475569', x: 0.0, y: -1.5, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#334155', x: 0.0, y: 0.0, rot: 90 },
+                    { shapeKey: 'tri_iso_1', color: '#475569', x: 0.0, y: 1.5, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#F472B6', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EC4899', x: -2.0, y: -1.0, rot: 270 },
+                    { shapeKey: 'rect2x1', color: '#F9A8D4', x: -1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#C084FC', x: -1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#A855F7', x: -2.0, y: 1.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: -1.0, y: 2.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#F472B6', x: 1.0, y: -1.0, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#EC4899', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#F9A8D4', x: 1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#C084FC', x: 1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#A855F7', x: 2.0, y: 1.0, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: 1.0, y: 2.0, rot: 90 }
+                ]
+            },
+            {
+                name: 'にこにこ ロボット', spanX: 7.0, spanY: 6.4,
+                pieces: [
+                    { shapeKey: 'circle', color: '#EF4444', x: 0.0, y: -2.45, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#60A5FA', x: 0.0, y: -1.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#3B82F6', x: -0.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#3B82F6', x: 0.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: -0.5, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: 0.5, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: -1.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: -2.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: -2.5, y: 0.5, rot: 90 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 1.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 2.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: 2.5, y: 0.5, rot: 180 },
+                    { shapeKey: 'sq1', color: '#475569', x: -0.5, y: 1.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#1E293B', x: -0.5, y: 2.5, rot: 270 },
+                    { shapeKey: 'sq1', color: '#475569', x: 0.5, y: 1.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#1E293B', x: 0.5, y: 2.5, rot: 0 }
+                ]
+            },
+            {
+                name: 'おおきな きのこ', spanX: 6.0, spanY: 5.4,
+                pieces: [
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: -2.0, y: -1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#F87171', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F87171', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: -1.0, y: -2.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#F87171', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: 1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#FEF3C7', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#FDE68A', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'trap', color: '#86EFAC', x: 0.0, y: 2.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'チューリップ', spanX: 5.2, spanY: 5.6,
+                pieces: [
+                    { shapeKey: 'tri_rt_1', color: '#F43F5E', x: -1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#FB7185', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F43F5E', x: 1.0, y: -2.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#E11D48', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FB7185', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#E11D48', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#E11D48', x: -1.0, y: 0.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#F43F5E', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#E11D48', x: 1.0, y: 0.0, rot: 90 },
+                    { shapeKey: 'rect2x1', color: '#22C55E', x: 0.0, y: 1.5, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#16A34A', x: -1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#4ADE80', x: -1.0, y: 2.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#16A34A', x: 1.0, y: 1.0, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#4ADE80', x: 1.0, y: 2.0, rot: 90 }
+                ]
+            },
+            {
+                name: 'もみのき ツリー', spanX: 6.0, spanY: 6.4,
+                pieces: [
+                    { shapeKey: 'diamond', color: '#FDE047', x: 0.0, y: -2.8, rot: 0 },
+                    { shapeKey: 'tri_iso_2', color: '#22C55E', x: 0.0, y: -1.8, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#16A34A', x: -1.0, y: -0.8, rot: 270 },
+                    { shapeKey: 'sq1', color: '#22C55E', x: 0.0, y: -0.8, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#16A34A', x: 1.0, y: -0.8, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#15803D', x: -1.5, y: 0.2, rot: 270 },
+                    { shapeKey: 'sq1', color: '#16A34A', x: -0.5, y: 0.2, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: 0.5, y: 0.2, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#15803D', x: 1.5, y: 0.2, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#16A34A', x: -2.0, y: 1.2, rot: 270 },
+                    { shapeKey: 'rect2x1', color: '#22C55E', x: -0.5, y: 1.2, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 1.0, y: 1.2, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#16A34A', x: 2.0, y: 1.2, rot: 0 },
+                    { shapeKey: 'sq1', color: '#92400E', x: 0.0, y: 2.2, rot: 0 }
+                ]
+            },
+            {
+                name: 'ぴょんぴょん うさぎ', spanX: 5.0, spanY: 7.2,
+                pieces: [
+                    { shapeKey: 'tri_iso_1', color: '#F9A8D4', x: -0.5, y: -3.5, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#FCE7F3', x: -0.5, y: -2.0, rot: 90 },
+                    { shapeKey: 'tri_iso_1', color: '#F9A8D4', x: 0.5, y: -3.5, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#FCE7F3', x: 0.5, y: -2.0, rot: 90 },
+                    { shapeKey: 'sq1', color: '#FFFFFF', x: -0.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FFFFFF', x: 0.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBCFE8', x: -0.5, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBCFE8', x: 0.5, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F9A8D4', x: -0.5, y: 1.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F9A8D4', x: 0.5, y: 1.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FFFFFF', x: -1.5, y: 0.5, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#FFFFFF', x: 1.5, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F472B6', x: -0.5, y: 2.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F472B6', x: 0.5, y: 2.5, rot: 0 },
+                    { shapeKey: 'circle', color: '#FFFFFF', x: 1.45, y: 1.5, rot: 0 }
+                ]
+            },
+            {
+                name: 'ガオー きょうりゅう', spanX: 7.4, spanY: 5.4,
+                pieces: [
+                    { shapeKey: 'tri_rt_1', color: '#16A34A', x: -3.0, y: 1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#22C55E', x: -2.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#22C55E', x: -1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#16A34A', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#22C55E', x: 1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#4ADE80', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#4ADE80', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#4ADE80', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#F59E0B', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#F59E0B', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#F59E0B', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#15803D', x: -1.0, y: 2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#15803D', x: 1.0, y: 2.0, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#22C55E', x: 2.0, y: -1.0, rot: 90 },
+                    { shapeKey: 'sq1', color: '#4ADE80', x: 3.0, y: -1.5, rot: 0 },
+                    { shapeKey: 'circle', color: '#FDE047', x: -2.5, y: -2.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'ペンギンさん', spanX: 4.5, spanY: 6.4,
+                pieces: [
+                    { shapeKey: 'tri_iso_2', color: '#EF4444', x: 0.0, y: -3.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#334155', x: -0.5, y: -2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#334155', x: 0.5, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#F59E0B', x: -1.5, y: -2.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#F1F5F9', x: -0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#1E293B', x: 0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FFFFFF', x: -0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#1E293B', x: 0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F1F5F9', x: -0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#1E293B', x: 0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#334155', x: 1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#334155', x: 1.5, y: 1.0, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#F97316', x: -1.0, y: 2.0, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#F97316', x: 0.0, y: 2.0, rot: 270 }
+                ]
+            },
+            {
+                name: 'ぷかぷか くじら', spanX: 7.4, spanY: 4.5,
+                pieces: [
+                    { shapeKey: 'circle_sm', color: '#BAE6FD', x: -1.5, y: -2.0, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#7DD3FC', x: -1.0, y: -2.6, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#BAE6FD', x: -0.5, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#0EA5E9', x: -1.5, y: -1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#38BDF8', x: -0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#38BDF8', x: 0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#0EA5E9', x: 1.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#0284C7', x: -1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#0284C7', x: -0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#0284C7', x: 0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#0284C7', x: 1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#0369A1', x: 2.5, y: 0.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#38BDF8', x: 2.5, y: -1.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#38BDF8', x: 3.5, y: -1.0, rot: 90 }
+                ]
+            },
+            {
+                name: 'ブーン ひこうき', spanX: 6.0, spanY: 5.4,
+                pieces: [
+                    { shapeKey: 'tri_iso_1', color: '#EF4444', x: -2.0, y: 0.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#60A5FA', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#60A5FA', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#3B82F6', x: 2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: 0.0, y: -2.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: 0.0, y: 2.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F87171', x: 2.0, y: -2.0, rot: 270 },
+                    { shapeKey: 'circle', color: '#FFFFFF', x: -2.0, y: -1.8, rot: 0 },
+                    { shapeKey: 'circle', color: '#E2E8F0', x: -1.3, y: -1.8, rot: 0 }
+                ]
+            },
+            {
+                name: 'くるくる ふうしゃ', spanX: 4.5, spanY: 6.4,
+                pieces: [
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FCA5A5', x: 1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#3B82F6', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#93C5FD', x: 1.0, y: 0.0, rot: 90 },
+                    { shapeKey: 'sq1', color: '#10B981', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#6EE7B7', x: -1.0, y: 0.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#A855F7', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#D8B4FE', x: -1.0, y: -2.0, rot: 270 },
+                    { shapeKey: 'rect2x1', color: '#B45309', x: 0.0, y: 1.5, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#92400E', x: -1.0, y: 3.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#B45309', x: 0.0, y: 3.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#92400E', x: 1.0, y: 3.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'おおきな くるま', spanX: 6.5, spanY: 3.8,
+                pieces: [
+                    { shapeKey: 'tri_rt_1', color: '#38BDF8', x: -1.5, y: -1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#BAE6FD', x: -0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#BAE6FD', x: 0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#38BDF8', x: 1.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F43F5E', x: -2.5, y: 0.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#FB7185', x: -1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F43F5E', x: -0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F43F5E', x: 0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FB7185', x: 1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F43F5E', x: 2.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: -1.5, y: 0.95, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: 1.5, y: 0.95, rot: 0 }
+                ]
+            },
+            {
+                name: 'しょうぼうしゃ', spanX: 6.4, spanY: 4.2,
+                pieces: [
+                    { shapeKey: 'sq1', color: '#EF4444', x: -2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#DC2626', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#DC2626', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: 2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: -2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'semi', color: '#F87171', x: -1.5, y: -1.75, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FFFFFF', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#FACC15', x: -2.8, y: 0.1, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: -1.5, y: 0.95, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: 1.5, y: 0.95, rot: 0 }
+                ]
+            },
+            {
+                name: 'アイスクリーム', spanX: 4.0, spanY: 5.8,
+                pieces: [
+                    { shapeKey: 'tri_iso_1', color: '#D97706', x: 0.0, y: 2.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: -0.5, y: 1.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: 0.5, y: 1.0, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#D97706', x: -1.0, y: 0.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#D97706', x: 1.0, y: 0.0, rot: 90 },
+                    { shapeKey: 'circle', color: '#F472B6', x: -0.6, y: -1.0, rot: 0 },
+                    { shapeKey: 'circle', color: '#6EE7B7', x: 0.6, y: -1.0, rot: 0 },
+                    { shapeKey: 'circle', color: '#FEF3C7', x: 0.0, y: -1.85, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#EF4444', x: 0.0, y: -2.5, rot: 0 },
+                    { shapeKey: 'diamond', color: '#78350F', x: -1.1, y: -1.8, rot: 0 },
+                    { shapeKey: 'diamond', color: '#78350F', x: 1.1, y: -1.8, rot: 0 }
+                ]
+            },
+            {
+                name: 'バースデー ケーキ', spanX: 5.5, spanY: 5.4,
+                pieces: [
+                    { shapeKey: 'sq1', color: '#FDE68A', x: -2.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FEF3C7', x: -1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE68A', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FEF3C7', x: 1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE68A', x: 2.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBCFE8', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FFFFFF', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBCFE8', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#EF4444', x: -1.0, y: -0.8, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#EF4444', x: 1.0, y: -0.8, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#F43F5E', x: -2.0, y: 0.2, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#F43F5E', x: 2.0, y: 0.2, rot: 0 },
+                    { shapeKey: 'rect2x1', color: '#38BDF8', x: 0.0, y: -1.5, rot: 90 },
+                    { shapeKey: 'diamond', color: '#F59E0B', x: 0.0, y: -2.9, rot: 0 }
+                ]
+            },
+            {
+                name: 'かわいい にんぎょう', spanX: 4.5, spanY: 6.4,
+                pieces: [
+                    { shapeKey: 'tri_iso_2', color: '#F472B6', x: 0.0, y: -3.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE68A', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#92400E', x: -1.0, y: -2.0, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#92400E', x: 1.0, y: -2.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#EC4899', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F472B6', x: -1.0, y: 0.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#F472B6', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F472B6', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EC4899', x: -1.5, y: 1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#F9A8D4', x: -0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F9A8D4', x: 0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EC4899', x: 1.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FCD34D', x: -0.5, y: 2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FCD34D', x: 0.5, y: 2.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'すいすい カメさん', spanX: 7.4, spanY: 4.5,
+                pieces: [
+                    { shapeKey: 'tri_rt_1', color: '#16A34A', x: -1.0, y: -1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#22C55E', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#16A34A', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#15803D', x: -2.0, y: 0.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#16A34A', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#4ADE80', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#16A34A', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#15803D', x: 2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#86EFAC', x: 3.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#86EFAC', x: -3.0, y: 0.2, rot: 270 },
+                    { shapeKey: 'sq1', color: '#86EFAC', x: -1.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#86EFAC', x: 1.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#38BDF8', x: 3.2, y: -1.1, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#7DD3FC', x: 2.5, y: -1.8, rot: 0 }
+                ]
+            },
+            {
+                name: 'かわいい ことりさん', spanX: 5.5, spanY: 5.4,
+                pieces: [
+                    { shapeKey: 'tri_iso_1', color: '#F97316', x: -2.0, y: -1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#FACC15', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#EF4444', x: -1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FACC15', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EAB308', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EAB308', x: 2.0, y: 0.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#FACC15', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FDE047', x: -1.0, y: 1.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#FACC15', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FDE047', x: 1.0, y: 1.0, rot: 90 },
+                    { shapeKey: 'sq1', color: '#F97316', x: 0.0, y: 2.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'キラキラ おうかん', spanX: 5.5, spanY: 4.4,
+                pieces: [
+                    { shapeKey: 'sq1', color: '#F59E0B', x: -2.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: -1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 2.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: -2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#3B82F6', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#10B981', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: 2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#FBBF24', x: -2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#FBBF24', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#FBBF24', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#F43F5E', x: -2.0, y: -1.85, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#38BDF8', x: 0.0, y: -1.85, rot: 0 },
+                    { shapeKey: 'circle_sm', color: '#F43F5E', x: 2.0, y: -1.85, rot: 0 }
+                ]
+            },
+            {
+                name: 'せんすいかん', spanX: 7.5, spanY: 4.5,
+                pieces: [
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#38BDF8', x: 1.0, y: -2.0, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: -2.5, y: 0.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: -1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#60A5FA', x: -0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#60A5FA', x: 0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: 2.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#D97706', x: -2.5, y: 1.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: -1.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: -0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 1.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#D97706', x: 2.5, y: 1.0, rot: 90 },
+                    { shapeKey: 'tri_iso_1', color: '#475569', x: 3.5, y: 0.5, rot: 270 }
+                ]
+            },
+            {
+                name: 'カラフル ききゅう', spanX: 5.5, spanY: 5.4,
+                pieces: [
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: -1.0, y: -2.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#FACC15', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#3B82F6', x: 1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F43F5E', x: -2.0, y: -1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#F97316', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#22C55E', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#A855F7', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#0EA5E9', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FB7185', x: -2.0, y: 0.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#4ADE80', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#C084FC', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#38BDF8', x: 2.0, y: 0.0, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: -1.0, y: 1.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#FACC15', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#3B82F6', x: 1.0, y: 1.0, rot: 90 },
+                    { shapeKey: 'sq1', color: '#92400E', x: 0.0, y: 2.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'ガタンゴトン でんしゃ', spanX: 5.5, spanY: 4.5,
+                pieces: [
+                    { shapeKey: 'diamond', color: '#64748B', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#10B981', x: -2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#10B981', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#93C5FD', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#10B981', x: 2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#059669', x: -2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#34D399', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#059669', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#34D399', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#059669', x: 2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: -1.5, y: 0.95, rot: 0 },
+                    { shapeKey: 'circle', color: '#334155', x: 1.5, y: 0.95, rot: 0 }
+                ]
+            },
+            {
+                name: 'おおきな かさ', spanX: 5.5, spanY: 6.2,
+                pieces: [
+                    { shapeKey: 'circle_sm', color: '#38BDF8', x: 0.0, y: -2.35, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#0EA5E9', x: -1.0, y: -1.5, rot: 270 },
+                    { shapeKey: 'sq1', color: '#38BDF8', x: 0.0, y: -1.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#0EA5E9', x: 1.0, y: -1.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#0284C7', x: -2.0, y: -0.5, rot: 270 },
+                    { shapeKey: 'sq1', color: '#38BDF8', x: -1.0, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#7DD3FC', x: 0.0, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#38BDF8', x: 1.0, y: -0.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#0284C7', x: 2.0, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.0, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.0, y: 1.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#D97706', x: 0.0, y: 2.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#D97706', x: -1.0, y: 2.5, rot: 0 }
+                ]
+            },
+            {
+                name: 'ワンワン いぬさん', spanX: 6.4, spanY: 5.4,
+                pieces: [
+                    { shapeKey: 'sq1', color: '#D97706', x: -2.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#92400E', x: -1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F59E0B', x: 2.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FBBF24', x: 2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#B45309', x: 0.0, y: 2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#B45309', x: 2.0, y: 2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#92400E', x: 3.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'circle', color: '#EF4444', x: -2.2, y: 2.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'ニャーオ ねこさん', spanX: 4.8, spanY: 5.4,
+                pieces: [
+                    { shapeKey: 'tri_iso_1', color: '#F97316', x: -1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#F97316', x: 1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDBA74', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FED7AA', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDBA74', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FB923C', x: -0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FB923C', x: 0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F97316', x: -1.0, y: 1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#FDBA74', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F97316', x: 1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FB923C', x: -1.0, y: 2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDBA74', x: 0.0, y: 2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FB923C', x: 1.0, y: 2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EA580C', x: 2.0, y: 2.0, rot: 0 },
+                    { shapeKey: 'tri_iso_1', color: '#EA580C', x: 2.0, y: 1.0, rot: 0 }
+                ]
+            },
+            {
+                name: 'キラキラ ほし', spanX: 4.5, spanY: 4.5,
+                pieces: [
+                    { shapeKey: 'sq1', color: '#FDE047', x: -0.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FACC15', x: 0.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FACC15', x: -0.5, y: 0.5, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE047', x: 0.5, y: 0.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: -0.5, y: -1.5, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: 0.5, y: -1.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: 1.5, y: -0.5, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: 1.5, y: 0.5, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: -0.5, y: 1.5, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: 0.5, y: 1.5, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#FBBF24', x: -1.5, y: -0.5, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#F59E0B', x: -1.5, y: 0.5, rot: 180 }
+                ]
+            },
+            {
+                name: 'おおきな ハート', spanX: 4.5, spanY: 4.5,
+                pieces: [
+                    { shapeKey: 'tri_rt_1', color: '#F43F5E', x: -1.5, y: -1.0, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#FB7185', x: -0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#FB7185', x: 0.5, y: -1.0, rot: 270 },
+                    { shapeKey: 'tri_rt_1', color: '#F43F5E', x: 1.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FB7185', x: -1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDA4AF', x: -0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#F43F5E', x: 0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FB7185', x: 1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#E11D48', x: -1.5, y: 1.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#F43F5E', x: -0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#E11D48', x: 0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#E11D48', x: 1.5, y: 1.0, rot: 90 },
+                    { shapeKey: 'tri_rt_1', color: '#BE123C', x: -0.5, y: 2.0, rot: 180 },
+                    { shapeKey: 'tri_rt_1', color: '#BE123C', x: 0.5, y: 2.0, rot: 90 }
+                ]
+            },
+            {
+                name: 'おいしい りんご', spanX: 4.5, spanY: 4.5,
+                pieces: [
+                    { shapeKey: 'sq1', color: '#78350F', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#22C55E', x: 1.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#EF4444', x: -1.5, y: -1.0, rot: 270 },
+                    { shapeKey: 'sq1', color: '#F87171', x: -0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: 0.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#DC2626', x: 1.5, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: -1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FCA5A5', x: -0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: 0.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#DC2626', x: 1.5, y: 0.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#DC2626', x: -1.5, y: 1.0, rot: 180 },
+                    { shapeKey: 'sq1', color: '#EF4444', x: -0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#DC2626', x: 0.5, y: 1.0, rot: 0 },
+                    { shapeKey: 'tri_rt_1', color: '#B91C1C', x: 1.5, y: 1.0, rot: 90 }
+                ]
+            },
+            {
+                name: 'かわいい くまさん', spanX: 5.5, spanY: 5.6,
+                pieces: [
+                    { shapeKey: 'circle', color: '#92400E', x: -1.2, y: -2.0, rot: 0 },
+                    { shapeKey: 'circle', color: '#92400E', x: 1.2, y: -2.0, rot: 0 },
+                    { shapeKey: 'diamond', color: '#FACC15', x: 0.0, y: -2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#B45309', x: -1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#D97706', x: 0.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#B45309', x: 1.0, y: -1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#B45309', x: -1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE68A', x: 0.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#B45309', x: 1.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#B45309', x: -1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#FDE68A', x: 0.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#B45309', x: 1.0, y: 1.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#92400E', x: -2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#92400E', x: 2.0, y: 0.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#78350F', x: -1.0, y: 2.0, rot: 0 },
+                    { shapeKey: 'sq1', color: '#78350F', x: 1.0, y: 2.0, rot: 0 }
                 ]
             }
         ];
 
         let currentPuzzleStage = 0;
-        let puzzleUnit = 60;
+        let puzzleUnit = 46;
         let puzzleSlots = [];
         let puzzlePieces = [];
         let draggingPiece = null;
+        let selectedPiece = null;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragMoved = false;
         let dragOffsetX = 0;
         let dragOffsetY = 0;
         let hintHighlightIndex = -1;
         let hintTimer = 0;
+        let trayOffset = 0;
+        let rotateWarningTimer = 0;
+        let rotateWarningX = 0;
+        let rotateWarningY = 0;
 
         /**
-         * 指定ステージの大きな図形シルエットとピースを配置する
+         * 2つの角度が図形の対称性を考慮して一致しているか判定する
+         */
+        function isAngleMatch(pieceAngle, slotAngle, symmetry) {
+            if (symmetry === 0) return true;
+            const normP = ((pieceAngle % symmetry) + symmetry) % symmetry;
+            const normS = ((slotAngle % symmetry) + symmetry) % symmetry;
+            return normP === normS;
+        }
+
+        /**
+         * 画面幅に応じて下段トレイに同時表示するピース数を返す
+         */
+        function getTrayCapacity() {
+            if (canvasWidth < 480) return 4;
+            if (canvasWidth < 760) return 5;
+            return 6;
+        }
+
+        /**
+         * 未配置ピースの中からトレイに表示する位置を再計算する
+         */
+        function layoutPuzzleTray() {
+            const unplaced = puzzlePieces.filter(p => !p.placed);
+            document.getElementById('puzzle-remain-label').textContent = `あと ${unplaced.length} こ`;
+
+            const cap = getTrayCapacity();
+            if (unplaced.length === 0) return;
+
+            if (trayOffset >= unplaced.length) {
+                trayOffset = 0;
+            }
+
+            // 全未配置ピースを一旦非表示にし、先頭からcap個だけトレイに並べる
+            unplaced.forEach(p => { p.inTray = false; });
+
+            const visibleCount = Math.min(cap, unplaced.length);
+            const trayY = canvasHeight * 0.83;
+            const totalTrayW = Math.min(canvasWidth * 0.92, visibleCount * Math.max(90, puzzleUnit * 2.3));
+            const startX = (canvasWidth - totalTrayW) / 2 + totalTrayW / (visibleCount * 2);
+            const stepX = totalTrayW / visibleCount;
+
+            for (let i = 0; i < visibleCount; i++) {
+                const p = unplaced[(trayOffset + i) % unplaced.length];
+                p.inTray = true;
+                p.homeX = startX + i * stepX;
+                p.homeY = trayY;
+                // 初回表示や入れ替え直後はホーム位置にスッと移動
+                if (!p.wasInTray && p !== draggingPiece) {
+                    p.x = p.homeX;
+                    p.y = p.homeY + 30;
+                }
+                p.wasInTray = true;
+            }
+            unplaced.forEach(p => { if (!p.inTray) p.wasInTray = false; });
+
+            if (!selectedPiece || selectedPiece.placed || !selectedPiece.inTray) {
+                selectedPiece = unplaced[trayOffset % unplaced.length] || null;
+            }
+        }
+
+        /**
+         * トレイに表示するピースを次のグループへ切り替える
+         */
+        function cyclePuzzleTray() {
+            ensureAudioStarted();
+            const unplaced = puzzlePieces.filter(p => !p.placed);
+            const cap = getTrayCapacity();
+            if (unplaced.length <= cap) {
+                playGentleNote(2);
+                return;
+            }
+            trayOffset = (trayOffset + cap) % unplaced.length;
+            layoutPuzzleTray();
+            playGentleNote(4);
+        }
+
+        /**
+         * 選択中のピース（またはトレイ先頭のピース）を90度時計回りに回転する
+         */
+        function rotatePiece(piece) {
+            if (!piece || piece.placed) return;
+            piece.angle = (piece.angle + 90) % 360;
+            piece.targetDisplayAngle += 90;
+            playGentleNote(6);
+            spawnSparkles(piece.x, piece.y, piece.color, 8);
+        }
+
+        function rotateSelectedPiece() {
+            ensureAudioStarted();
+            if (selectedPiece && !selectedPiece.placed && selectedPiece.inTray) {
+                rotatePiece(selectedPiece);
+            } else {
+                const firstVisible = puzzlePieces.find(p => !p.placed && p.inTray);
+                if (firstVisible) {
+                    selectedPiece = firstVisible;
+                    rotatePiece(firstVisible);
+                }
+            }
+        }
+
+        /**
+         * 指定ステージの大きな図形シルエットと12〜16ピースを配置する
          */
         function initPuzzleStage(stageIndex) {
-            currentPuzzleStage = stageIndex % PUZZLE_STAGES.length;
+            currentPuzzleStage = ((stageIndex % PUZZLE_STAGES.length) + PUZZLE_STAGES.length) % PUZZLE_STAGES.length;
             const stage = PUZZLE_STAGES[currentPuzzleStage];
-            document.getElementById('puzzle-stage-label').textContent = `ステージ ${currentPuzzleStage + 1} / ${PUZZLE_STAGES.length}：${stage.name}`;
+            document.getElementById('puzzle-stage-label').textContent = `${currentPuzzleStage + 1}/${PUZZLE_STAGES.length} ${stage.name}`;
             document.getElementById('stage-clear-modal').classList.add('hidden');
 
-            // 画面サイズに応じた基準ユニット（大きな図形が余裕で収まるサイズ）
-            puzzleUnit = Math.max(30, Math.min(canvasWidth * 0.13, canvasHeight * 0.115, 68));
+            // ボード内に全ピースが余裕で収まる基準ユニットを計算
+            const boardW = canvasWidth * 0.88;
+            const boardH = canvasHeight * 0.54;
+            puzzleUnit = Math.max(24, Math.min(boardW / stage.spanX, boardH / stage.spanY, 64));
+
             const centerX = canvasWidth / 2;
-            const centerY = canvasHeight * 0.36;
+            const centerY = Math.max(52, canvasHeight * 0.10) + boardH * 0.52;
 
             puzzleSlots = [];
             puzzlePieces = [];
             draggingPiece = null;
+            selectedPiece = null;
             hintHighlightIndex = -1;
+            trayOffset = 0;
 
-            const count = stage.pieces.length;
             const shuffledIndices = stage.pieces.map((_, i) => i);
             for (let i = shuffledIndices.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -854,51 +2371,70 @@
             }
 
             stage.pieces.forEach((item, idx) => {
+                const shapeDef = GEO_SHAPES[item.shapeKey];
                 puzzleSlots.push({
                     id: idx,
-                    key: item.key,
+                    shapeKey: item.shapeKey,
                     color: item.color,
-                    shape: item.shape,
+                    shape: shapeDef,
                     x: centerX + item.x * puzzleUnit,
                     y: centerY + item.y * puzzleUnit,
+                    rot: item.rot || 0,
                     filled: false
                 });
             });
 
-            // 下段トレイにピースを横並びで配置
-            const trayY = canvasHeight * 0.79;
-            const totalTrayW = Math.min(canvasWidth * 0.88, count * puzzleUnit * 2.8);
-            const startX = (canvasWidth - totalTrayW) / 2 + totalTrayW / (count * 2);
-            const stepX = totalTrayW / count;
-
-            shuffledIndices.forEach((origIdx, posIdx) => {
+            shuffledIndices.forEach((origIdx) => {
                 const item = stage.pieces[origIdx];
-                const px = startX + posIdx * stepX;
+                const shapeDef = GEO_SHAPES[item.shapeKey];
+                // 回転が必要な図形は初期角度をランダムにずらす（90/180/270度）
+                let startRot = item.rot || 0;
+                if (shapeDef.symmetry === 360) {
+                    const offsets = [90, 180, 270];
+                    startRot = (startRot + offsets[Math.floor(Math.random() * offsets.length)]) % 360;
+                } else if (shapeDef.symmetry === 180) {
+                    startRot = (startRot + (Math.random() < 0.65 ? 90 : 0)) % 360;
+                }
+
                 puzzlePieces.push({
                     id: origIdx,
-                    key: item.key,
+                    shapeKey: item.shapeKey,
                     color: item.color,
-                    shape: item.shape,
-                    x: px,
-                    y: trayY,
-                    homeX: px,
-                    homeY: trayY,
+                    shape: shapeDef,
+                    x: canvasWidth / 2,
+                    y: canvasHeight * 0.85,
+                    homeX: canvasWidth / 2,
+                    homeY: canvasHeight * 0.85,
+                    angle: startRot,
+                    displayAngle: startRot,
+                    targetDisplayAngle: startRot,
                     placed: false,
-                    scale: 0.72 // トレイにある時は少しコンパクトに、持つと原寸大(1.0)になる
+                    inTray: false,
+                    wasInTray: false,
+                    scale: 0.78
                 });
             });
+
+            layoutPuzzleTray();
         }
 
         function speakHintOrSparkle() {
             ensureAudioStarted();
-            const unplaced = puzzlePieces.find(p => !p.placed);
-            if (!unplaced) return;
-            const targetSlot = puzzleSlots.find(s => !s.filled && s.key === unplaced.key);
+            // トレイに表示中の未配置ピースからヒントを出す
+            const targetPiece = (selectedPiece && !selectedPiece.placed && selectedPiece.inTray)
+                ? selectedPiece
+                : puzzlePieces.find(p => !p.placed && p.inTray);
+            if (!targetPiece) return;
+
+            const targetSlot = puzzleSlots.find(s => !s.filled && s.shapeKey === targetPiece.shapeKey && s.color === targetPiece.color)
+                || puzzleSlots.find(s => !s.filled && s.shapeKey === targetPiece.shapeKey);
             if (!targetSlot) return;
+
+            selectedPiece = targetPiece;
             hintHighlightIndex = targetSlot.id;
-            hintTimer = 95;
+            hintTimer = 110;
             spawnSparkles(targetSlot.x, targetSlot.y, targetSlot.color, 14);
-            spawnSparkles(unplaced.x, unplaced.y, unplaced.color, 14);
+            spawnSparkles(targetPiece.x, targetPiece.y, targetPiece.color, 14);
             playGentleNote(4);
         }
 
@@ -908,15 +2444,28 @@
             ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
             // 上段のパズルボード（木製ボード風）
-            const boardMarginX = Math.max(16, canvasWidth * 0.05);
-            const boardTop = Math.max(52, canvasHeight * 0.11);
-            const boardHeight = canvasHeight * 0.50;
+            const boardMarginX = Math.max(14, canvasWidth * 0.04);
+            const boardTop = Math.max(50, canvasHeight * 0.10);
+            const boardHeight = canvasHeight * 0.56;
             ctx.save();
             ctx.fillStyle = '#FEF3C7';
             ctx.strokeStyle = '#FCD34D';
             ctx.lineWidth = 4;
             ctx.beginPath();
-            ctx.roundRect(boardMarginX, boardTop, canvasWidth - boardMarginX * 2, boardHeight, 28);
+            ctx.roundRect(boardMarginX, boardTop, canvasWidth - boardMarginX * 2, boardHeight, 26);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // 下段のピース置き場トレイ背景
+            const trayTop = boardTop + boardHeight + 10;
+            const trayH = Math.max(84, canvasHeight - trayTop - 10);
+            ctx.save();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.strokeStyle = '#FDE68A';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(boardMarginX, trayTop, canvasWidth - boardMarginX * 2, trayH, 22);
             ctx.fill();
             ctx.stroke();
             ctx.restore();
@@ -924,31 +2473,34 @@
             if (hintTimer > 0) hintTimer--;
             else hintHighlightIndex = -1;
 
-            // 完成図シルエット（くぼみ＋うっすら分割ガイド線）を描画
+            // 完成図シルエット（各ピースの枠線＋ヒント強調）を描画
             puzzleSlots.forEach(slot => {
                 ctx.save();
-                drawGeoShapePath(ctx, slot.shape, slot.x, slot.y, puzzleUnit);
+                ctx.translate(slot.x, slot.y);
+                ctx.rotate((slot.rot * Math.PI) / 180);
+                drawGeoShapePath(ctx, slot.shape, 0, 0, puzzleUnit);
 
                 if (hintHighlightIndex === slot.id && !slot.filled) {
                     const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.015);
-                    ctx.fillStyle = `rgba(251, 191, 36, ${0.25 + pulse * 0.4})`;
+                    ctx.fillStyle = `rgba(251, 191, 36, ${0.28 + pulse * 0.42})`;
                     ctx.fill();
                     ctx.lineWidth = 5;
                     ctx.strokeStyle = slot.color;
                     ctx.stroke();
                 } else {
-                    ctx.fillStyle = 'rgba(180, 145, 95, 0.22)';
+                    ctx.fillStyle = 'rgba(180, 145, 95, 0.20)';
                     ctx.fill();
-                    ctx.setLineDash([7, 6]);
-                    ctx.lineWidth = 2.5;
-                    ctx.strokeStyle = 'rgba(180, 145, 95, 0.55)';
+                    ctx.setLineDash([5, 5]);
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = 'rgba(160, 125, 80, 0.55)';
                     ctx.stroke();
                 }
                 ctx.restore();
             });
 
-            // はめ込み済みのピース → 未配置ピース → ドラッグ中のピース の順に描画
-            const orderedPieces = [...puzzlePieces].sort((a, b) => {
+            // 描画対象：はめ込み済みピース ＋ トレイ表示中ピース ＋ ドラッグ中ピース
+            const drawList = puzzlePieces.filter(p => p.placed || p.inTray || p === draggingPiece);
+            drawList.sort((a, b) => {
                 if (a === draggingPiece) return 1;
                 if (b === draggingPiece) return -1;
                 if (a.placed && !b.placed) return -1;
@@ -956,26 +2508,43 @@
                 return a.id - b.id;
             });
 
-            orderedPieces.forEach(piece => {
+            drawList.forEach(piece => {
                 if (piece !== draggingPiece && !piece.placed) {
-                    piece.x += (piece.homeX - piece.x) * 0.18;
-                    piece.y += (piece.homeY - piece.y) * 0.18;
+                    piece.x += (piece.homeX - piece.x) * 0.2;
+                    piece.y += (piece.homeY - piece.y) * 0.2;
                 }
 
-                // はまった時・ドラッグ中は原寸大(1.0)、トレイ待機時は0.72倍
-                const targetScale = (piece === draggingPiece || piece.placed) ? 1.0 : 0.72;
+                // 回転のなめらかな補間アニメーション
+                piece.displayAngle += (piece.targetDisplayAngle - piece.displayAngle) * 0.28;
+
+                // はまった時・ドラッグ中は原寸大(1.0)、トレイ待機時は0.78倍
+                const targetScale = (piece === draggingPiece || piece.placed) ? 1.0 : 0.78;
                 piece.scale += (targetScale - piece.scale) * 0.22;
 
                 ctx.save();
                 ctx.translate(piece.x, piece.y);
+
+                // トレイ上で選択中のピースにはうっすら青いリングを表示（「まわす」対象がわかる）
+                if (!piece.placed && piece === selectedPiece && piece !== draggingPiece) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(0, 0, puzzleUnit * 0.95, 0, Math.PI * 2);
+                    ctx.strokeStyle = '#38BDF8';
+                    ctx.lineWidth = 3;
+                    ctx.setLineDash([6, 4]);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                ctx.rotate((piece.displayAngle * Math.PI) / 180);
                 ctx.scale(piece.scale, piece.scale);
 
                 if (piece === draggingPiece) {
-                    ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.24)';
                     ctx.shadowBlur = 16;
                     ctx.shadowOffsetY = 10;
                 } else if (!piece.placed) {
-                    ctx.shadowColor = 'rgba(0, 0, 0, 0.12)';
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.14)';
                     ctx.shadowBlur = 6;
                     ctx.shadowOffsetY = 4;
                 }
@@ -984,158 +2553,170 @@
                 ctx.fillStyle = piece.color;
                 ctx.fill();
 
-                ctx.lineWidth = 3.5;
+                ctx.lineWidth = piece.placed ? 2.5 : 3.5;
                 ctx.strokeStyle = '#FFFFFF';
                 ctx.stroke();
                 ctx.restore();
             });
+
+            // 向きが違う時に「↻ まわしてね！」のやさしい案内を表示
+            if (rotateWarningTimer > 0) {
+                rotateWarningTimer--;
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, rotateWarningTimer / 20);
+                ctx.fillStyle = '#0284C7';
+                ctx.beginPath();
+                ctx.roundRect(rotateWarningX - 66, rotateWarningY - 46, 132, 34, 17);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 14px "Zen Maru Gothic", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('↻ まわしてみよう！', rotateWarningX, rotateWarningY - 29);
+                ctx.restore();
+            }
         }
 
 
         /**
          * ====================================================================
-         * モード3：しゃぼんだま（音・光・数の感覚あそび）
+         * モード3：しゃぼんだま（音・光・10のまとまり）
          * ====================================================================
          */
         let bubbles = [];
-        let poppedCount = 0;
+        let bubbleScore = 0;
         let isBubblePointerDown = false;
         let lastBubbleSpawnTime = 0;
 
-        function createBubble(x, y, customRadius = null) {
+        /**
+         * 新しいシャボン玉を1つ生成する
+         */
+        function createBubble(x, y, radius = null) {
+            if (bubbles.length > 35) return;
+            const r = radius || (28 + Math.random() * 28);
             const hue = Math.floor(Math.random() * 360);
-            const radius = customRadius || (28 + Math.random() * 28);
             bubbles.push({
-                x: x !== undefined ? x : Math.random() * (canvasWidth - 80) + 40,
-                y: y !== undefined ? y : canvasHeight + radius,
-                radius: radius,
-                targetRadius: radius,
-                currentRadius: 4, // ぽわんと膨らむ演出
-                vy: -(0.6 + Math.random() * 1.1),
+                x: x !== undefined ? x : r + Math.random() * Math.max(10, canvasWidth - r * 2),
+                y: y !== undefined ? y : canvasHeight + r,
+                r,
+                vx: (Math.random() - 0.5) * 1.4,
+                vy: -(0.8 + Math.random() * 1.6),
                 wobblePhase: Math.random() * Math.PI * 2,
-                wobbleSpeed: 0.02 + Math.random() * 0.02,
-                hue: hue,
-                color: `hsla(${hue}, 85%, 72%, 0.45)`,
-                stroke: `hsla(${hue}, 85%, 60%, 0.85)`
+                wobbleSpeed: 0.03 + Math.random() * 0.03,
+                hue,
+                color: `hsl(${hue}, 85%, 65%)`
             });
-            // 多すぎると重くなるので上限を設定
-            if (bubbles.length > 45) {
-                bubbles.shift();
-            }
         }
 
+        /**
+         * シャボン玉を一気にたくさん出す
+         */
         function spawnBubbleBurst() {
             ensureAudioStarted();
-            for (let i = 0; i < 12; i++) {
-                setTimeout(() => {
-                    createBubble(
-                        Math.random() * (canvasWidth - 80) + 40,
-                        canvasHeight - 20 + Math.random() * 40
-                    );
-                    if (i % 3 === 0) playGentleNote(i % PENTATONIC_NOTES.length);
-                }, i * 55);
+            for (let i = 0; i < 10; i++) {
+                const bx = canvasWidth * (0.1 + Math.random() * 0.8);
+                const by = canvasHeight * (0.45 + Math.random() * 0.45);
+                createBubble(bx, by, 26 + Math.random() * 28);
             }
+            playGentleNote(6);
         }
 
+        /**
+         * シャボン玉とスコアをリセットする
+         */
         function resetBubbles() {
+            ensureAudioStarted();
             bubbles = [];
-            poppedCount = 0;
-            document.getElementById('bubble-score').textContent = poppedCount;
+            bubbleScore = 0;
+            document.getElementById('bubble-score').textContent = '0';
             spawnBubbleBurst();
         }
 
+        /**
+         * 指定座標にあるシャボン玉を割る
+         */
         function popBubbleAt(x, y) {
-            let poppedAny = false;
             for (let i = bubbles.length - 1; i >= 0; i--) {
                 const b = bubbles[i];
-                const dx = x - b.x;
-                const dy = y - b.y;
-                // 子どもが触りやすいように判定を少し広めにする (+10px)
-                if (Math.hypot(dx, dy) <= b.currentRadius + 10) {
+                if (Math.hypot(x - b.x, y - b.y) <= b.r * 1.15) {
                     bubbles.splice(i, 1);
-                    poppedCount++;
-                    document.getElementById('bubble-score').textContent = poppedCount;
-                    spawnSparkles(b.x, b.y, `hsl(${b.hue}, 90%, 65%)`, 16);
-                    // 10個ごとに小さなキラキラお祝い（10のまとまりを感じる）
-                    if (poppedCount % 10 === 0) {
-                        playSnapSound();
+                    bubbleScore++;
+                    document.getElementById('bubble-score').textContent = String(bubbleScore);
+                    spawnSparkles(b.x, b.y, b.color, 16);
+
+                    // 10個割るごとにお祝いエフェクト（10のまとまりを体感）
+                    if (bubbleScore % 10 === 0) {
+                        playFanfareSound();
                         spawnConfetti();
                     } else {
-                        const pitchIdx = Math.floor(
-                            ((60 - Math.min(60, Math.max(25, b.radius))) / 35) * (PENTATONIC_NOTES.length - 1)
-                        );
-                        playGentleNote(pitchIdx);
+                        const noteIdx = Math.floor((1 - Math.min(1, Math.max(0, b.y / Math.max(1, canvasHeight)))) * PENTATONIC_NOTES.length);
+                        playGentleNote(noteIdx);
                     }
-                    poppedAny = true;
-                    break;
+                    return true;
                 }
             }
-            return poppedAny;
+            return false;
         }
 
+        /**
+         * シャボン玉の更新と描画
+         */
         function updateAndDrawBubbles() {
-            // やさしい空色のグラデーション背景
+            // 爽やかな空色のグラデーション背景
             const grad = ctx.createLinearGradient(0, 0, 0, canvasHeight);
-            grad.addColorStop(0, '#E0F7FA');
-            grad.addColorStop(1, '#FFF9EB');
+            grad.addColorStop(0, '#E0F2FE');
+            grad.addColorStop(1, '#F0F9FF');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-            // シャボン玉が少ないときは自動でふわふわ補充する
-            if (bubbles.length < 7 && Math.random() < 0.03) {
+            // 画面内のシャボン玉が少ない時は自動でふんわり浮かび上がらせる
+            if (bubbles.length < 8 && Math.random() < 0.04) {
                 createBubble();
             }
 
             for (let i = bubbles.length - 1; i >= 0; i--) {
                 const b = bubbles[i];
                 b.wobblePhase += b.wobbleSpeed;
-                b.x += Math.sin(b.wobblePhase) * 0.7;
+                b.x += b.vx + Math.sin(b.wobblePhase) * 0.6;
                 b.y += b.vy;
 
-                if (b.currentRadius < b.targetRadius) {
-                    b.currentRadius += (b.targetRadius - b.currentRadius) * 0.15;
+                // 左右の壁でやさしく跳ね返る
+                if (b.x - b.r < 0) {
+                    b.x = b.r;
+                    b.vx = Math.abs(b.vx);
+                } else if (b.x + b.r > canvasWidth) {
+                    b.x = canvasWidth - b.r;
+                    b.vx = -Math.abs(b.vx);
                 }
 
-                // 画面上部に消えたら下から再出現または削除
-                if (b.y + b.currentRadius < -20) {
+                // 画面上部に抜けたら消去
+                if (b.y + b.r < -20) {
                     bubbles.splice(i, 1);
                     continue;
                 }
 
-                // シャボン玉の本体描画
+                // シャボン玉の描画（半透明＋虹色の縁＋光沢ハイライト）
                 ctx.save();
+                const bubbleGrad = ctx.createRadialGradient(
+                    b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.1,
+                    b.x, b.y, b.r
+                );
+                bubbleGrad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+                bubbleGrad.addColorStop(0.5, `hsla(${b.hue}, 85%, 75%, 0.25)`);
+                bubbleGrad.addColorStop(1, `hsla(${(b.hue + 40) % 360}, 90%, 65%, 0.55)`);
+
                 ctx.beginPath();
-                ctx.arc(b.x, b.y, b.currentRadius, 0, Math.PI * 2);
-                ctx.fillStyle = b.color;
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = bubbleGrad;
                 ctx.fill();
-                ctx.lineWidth = 2.5;
-                ctx.strokeStyle = b.stroke;
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = `hsla(${b.hue}, 80%, 70%, 0.8)`;
                 ctx.stroke();
 
-                // つやつやのハイライト（光沢）
+                // つやつやハイライト
                 ctx.beginPath();
-                ctx.ellipse(
-                    b.x - b.currentRadius * 0.32,
-                    b.y - b.currentRadius * 0.32,
-                    b.currentRadius * 0.22,
-                    b.currentRadius * 0.12,
-                    -Math.PI / 4,
-                    0,
-                    Math.PI * 2
-                );
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-                ctx.fill();
-
-                // 小さな反射光
-                ctx.beginPath();
-                ctx.arc(
-                    b.x + b.currentRadius * 0.35,
-                    b.y + b.currentRadius * 0.35,
-                    b.currentRadius * 0.08,
-                    0,
-                    Math.PI * 2
-                );
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.18, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
                 ctx.fill();
                 ctx.restore();
             }
@@ -1188,13 +2769,120 @@
                         }
                     });
                 }
+            } else if (currentMode === 'add') {
+                if (addPhase === 'gather') {
+                    // 左・右のお皿の具体物をドラッグ/タップして中央へまとめる
+                    for (let i = addItems.length - 1; i >= 0; i--) {
+                        const it = addItems[i];
+                        if (it.gathered) continue;
+                        if (Math.hypot(pt.x - it.x, pt.y - it.y) <= 34) {
+                            addDraggingItem = it;
+                            addDragStart = { x: pt.x, y: pt.y };
+                            addDragMoved = false;
+                            playGentleNote(2);
+                            break;
+                        }
+                    }
+                } else if (addPhase === 'answer') {
+                    // 答えのボタンをタップしたか判定
+                    let hitBtn = false;
+                    for (const btn of addChoices) {
+                        if (Math.abs(pt.x - btn.x) <= btn.w / 2 && Math.abs(pt.y - btn.y) <= btn.h / 2) {
+                            hitBtn = true;
+                            const st = ADD_STAGES[currentAddStage];
+                            const ans = st.a + st.b;
+                            if (btn.value === ans) {
+                                markStageCleared('add', currentAddStage);
+                                playFanfareSound();
+                                spawnConfetti();
+                                document.getElementById('clear-subtext').textContent = `${st.a} と ${st.b} で ${ans} に なったね！`;
+                                document.getElementById('stage-clear-modal').classList.remove('hidden');
+                            } else {
+                                btn.shake = 1;
+                                btn.wrongFlash = 22;
+                                playSoftTryAgainSound();
+                                setGuideText('おさらの かずを もういちど かぞえてみよう！');
+                            }
+                            break;
+                        }
+                    }
+                    // 中央のお皿をタップすると1つずつ跳ねて音階で数えられる！
+                    if (!hitBtn) {
+                        const cp = addPlates.center;
+                        if (Math.abs(pt.x - cp.x) <= cp.w / 2 && Math.abs(pt.y - cp.y) <= cp.h / 2) {
+                            const idx = addTapCountIdx % addItems.length;
+                            addItems[idx].bounce = 1;
+                            playGentleNote(idx % PENTATONIC_NOTES.length);
+                            spawnSparkles(addItems[idx].x, addItems[idx].y, '#FB7185', 6);
+                            addTapCountIdx = (addTapCountIdx + 1) % addItems.length;
+                        }
+                    }
+                }
+            } else if (currentMode === 'sub') {
+                if (subPhase === 'split') {
+                    // 上のお皿にある具体物を掴む
+                    for (let i = subItems.length - 1; i >= 0; i--) {
+                        const it = subItems[i];
+                        if (it.zone !== 'top') continue;
+                        if (Math.hypot(pt.x - it.x, pt.y - it.y) <= 34) {
+                            subDraggingItem = it;
+                            subDragStart = { x: pt.x, y: pt.y };
+                            subDragMoved = false;
+                            playGentleNote(2);
+                            break;
+                        }
+                    }
+                } else if (subPhase === 'answer') {
+                    let hitBtn = false;
+                    for (const btn of subChoices) {
+                        if (Math.abs(pt.x - btn.x) <= btn.w / 2 && Math.abs(pt.y - btn.y) <= btn.h / 2) {
+                            hitBtn = true;
+                            const st = SUB_STAGES[currentSubStage];
+                            const ans = st.total - st.giveLeft;
+                            if (btn.value === ans) {
+                                markStageCleared('sub', currentSubStage);
+                                playFanfareSound();
+                                spawnConfetti();
+                                document.getElementById('clear-subtext').textContent = `${st.total} を ${st.giveLeft} と ${ans} に わけたね！`;
+                                document.getElementById('stage-clear-modal').classList.remove('hidden');
+                            } else {
+                                btn.shake = 1;
+                                btn.wrongFlash = 22;
+                                playSoftTryAgainSound();
+                                setGuideText('おさらを さわって もういちど かぞえてみよう！');
+                            }
+                            break;
+                        }
+                    }
+                    // 左右の皿をタップするとその皿の数を1つずつ音階で数えられる！
+                    if (!hitBtn) {
+                        const rp = subPlates.right;
+                        const lp = subPlates.left;
+                        const targetZone = (Math.abs(pt.x - rp.x) <= rp.w / 2 && Math.abs(pt.y - rp.y) <= rp.h / 2) ? 'right'
+                            : (Math.abs(pt.x - lp.x) <= lp.w / 2 && Math.abs(pt.y - lp.y) <= lp.h / 2) ? 'left' : null;
+                        if (targetZone) {
+                            const list = subItems.filter(it => it.zone === targetZone);
+                            if (list.length > 0) {
+                                const idx = subTapCountIdx % list.length;
+                                list[idx].bounce = 1;
+                                playGentleNote(idx % PENTATONIC_NOTES.length);
+                                spawnSparkles(list[idx].x, list[idx].y, targetZone === 'right' ? '#EC4899' : '#8B5CF6', 6);
+                                subTapCountIdx = (subTapCountIdx + 1) % list.length;
+                            }
+                        }
+                    }
+                }
             } else if (currentMode === 'puzzle') {
-                // 未配置ピースの中から触れたものを探す
+                // トレイに表示中の未配置ピースの中から触れたものを探す
                 for (let i = puzzlePieces.length - 1; i >= 0; i--) {
                     const p = puzzlePieces[i];
-                    if (p.placed) continue;
-                    if (Math.hypot(pt.x - p.x, pt.y - p.y) <= puzzleUnit * 1.15) {
+                    if (p.placed || !p.inTray) continue;
+                    if (Math.hypot(pt.x - p.x, pt.y - p.y) <= Math.max(42, puzzleUnit * 1.1)) {
                         draggingPiece = p;
+                        selectedPiece = p;
+                        dragStartX = pt.x;
+                        dragStartY = pt.y;
+                        dragMoved = false;
                         dragOffsetX = pt.x - p.x;
                         dragOffsetY = pt.y - p.y;
                         playGentleNote(3);
@@ -1230,6 +2918,7 @@
                     draggingNumberTile = null;
 
                     if (numberTiles.every(t => t.placed)) {
+                        markStageCleared('number', currentNumberStage);
                         setTimeout(() => {
                             playFanfareSound();
                             spawnConfetti();
@@ -1238,28 +2927,77 @@
                         }, 350);
                     }
                 }
+            } else if (currentMode === 'add' && addDraggingItem) {
+                if (Math.hypot(pt.x - addDragStart.x, pt.y - addDragStart.y) > 10) addDragMoved = true;
+                addDraggingItem.x = pt.x;
+                addDraggingItem.y = pt.y;
+                const cp = addPlates.center;
+                if (Math.abs(pt.x - cp.x) <= cp.w * 0.56 && Math.abs(pt.y - cp.y) <= cp.h * 0.65) {
+                    const it = addDraggingItem;
+                    addDraggingItem = null;
+                    moveAddItemToCenter(it);
+                }
+            } else if (currentMode === 'sub' && subDraggingItem) {
+                if (Math.hypot(pt.x - subDragStart.x, pt.y - subDragStart.y) > 10) subDragMoved = true;
+                subDraggingItem.x = pt.x;
+                subDraggingItem.y = pt.y;
+                const lp = subPlates.left;
+                const rp = subPlates.right;
+                if (Math.abs(pt.x - lp.x) <= lp.w * 0.56 && Math.abs(pt.y - lp.y) <= lp.h * 0.62) {
+                    const it = subDraggingItem;
+                    subDraggingItem = null;
+                    moveSubItemTo(it, 'left');
+                } else if (Math.abs(pt.x - rp.x) <= rp.w * 0.56 && Math.abs(pt.y - rp.y) <= rp.h * 0.62) {
+                    const it = subDraggingItem;
+                    subDraggingItem = null;
+                    moveSubItemTo(it, 'right');
+                }
             } else if (currentMode === 'puzzle' && draggingPiece) {
+                if (Math.hypot(pt.x - dragStartX, pt.y - dragStartY) > 10) {
+                    dragMoved = true;
+                }
                 draggingPiece.x = pt.x - dragOffsetX;
                 draggingPiece.y = pt.y - dragOffsetY;
 
-                // 同じ図形キーを持つ未配置スロットに近づいたら自動でピタッとはまる
-                const targetSlot = puzzleSlots.find(s => !s.filled && s.key === draggingPiece.key && Math.hypot(draggingPiece.x - s.x, draggingPiece.y - s.y) < puzzleUnit * 0.85);
-                if (targetSlot) {
-                    draggingPiece.x = targetSlot.x;
-                    draggingPiece.y = targetSlot.y;
-                    draggingPiece.placed = true;
-                    targetSlot.filled = true;
-                    spawnSparkles(targetSlot.x, targetSlot.y, targetSlot.color, 24);
-                    playSnapSound();
-                    draggingPiece = null;
+                // 同じ形（できれば同色優先）の未配置スロットに近づいたら判定
+                const candidates = puzzleSlots.filter(s =>
+                    !s.filled &&
+                    s.shapeKey === draggingPiece.shapeKey &&
+                    Math.hypot(draggingPiece.x - s.x, draggingPiece.y - s.y) < Math.max(32, puzzleUnit * 0.85)
+                );
+                // 同色スロットがあれば優先する
+                candidates.sort((a, b) => (a.color === draggingPiece.color ? -1 : 1) - (b.color === draggingPiece.color ? -1 : 1));
+                const targetSlot = candidates[0];
 
-                    if (puzzlePieces.every(p => p.placed)) {
-                        setTimeout(() => {
-                            playFanfareSound();
-                            spawnConfetti();
-                            document.getElementById('clear-subtext').textContent = `「${PUZZLE_STAGES[currentPuzzleStage].name}」が かんせいしたよ！`;
-                            document.getElementById('stage-clear-modal').classList.remove('hidden');
-                        }, 350);
+                if (targetSlot) {
+                    if (isAngleMatch(draggingPiece.angle, targetSlot.rot, draggingPiece.shape.symmetry)) {
+                        draggingPiece.x = targetSlot.x;
+                        draggingPiece.y = targetSlot.y;
+                        draggingPiece.angle = targetSlot.rot;
+                        draggingPiece.displayAngle = targetSlot.rot;
+                        draggingPiece.targetDisplayAngle = targetSlot.rot;
+                        draggingPiece.placed = true;
+                        draggingPiece.inTray = false;
+                        targetSlot.filled = true;
+                        spawnSparkles(targetSlot.x, targetSlot.y, targetSlot.color, 22);
+                        playSnapSound();
+                        draggingPiece = null;
+                        layoutPuzzleTray();
+
+                        if (puzzlePieces.every(p => p.placed)) {
+                            markStageCleared('puzzle', currentPuzzleStage);
+                            setTimeout(() => {
+                                playFanfareSound();
+                                spawnConfetti();
+                                document.getElementById('clear-subtext').textContent = `「${PUZZLE_STAGES[currentPuzzleStage].name}」が かんせいしたよ！`;
+                                document.getElementById('stage-clear-modal').classList.remove('hidden');
+                            }, 350);
+                        }
+                    } else {
+                        // 形は合っているが向きが違う場合、回転を促すサインを出す
+                        rotateWarningX = targetSlot.x;
+                        rotateWarningY = targetSlot.y;
+                        rotateWarningTimer = 50;
                     }
                 }
             } else if (currentMode === 'bubble' && isBubblePointerDown) {
@@ -1273,9 +3011,29 @@
         });
 
         function handlePointerEnd() {
+            // パズルでほとんど動かさずに離した（タップした）場合は90度回転する！
+            if (currentMode === 'puzzle' && draggingPiece && !dragMoved && !draggingPiece.placed) {
+                rotatePiece(draggingPiece);
+            }
+            // 「あわせる」でタップしただけでも中央のお皿へポンッと飛んで入る！
+            if (currentMode === 'add' && addDraggingItem && !addDragMoved && !addDraggingItem.gathered) {
+                moveAddItemToCenter(addDraggingItem);
+            }
+            // 「わける」でタップしただけでも適切な皿へポンッと飛ぶ！
+            if (currentMode === 'sub' && subDraggingItem && !subDragMoved && subDraggingItem.zone === 'top') {
+                const st = SUB_STAGES[currentSubStage];
+                const leftCount = subItems.filter(it => it.zone === 'left').length;
+                const rightCount = subItems.filter(it => it.zone === 'right').length;
+                const dest = st.mode === 'half'
+                    ? (leftCount <= rightCount ? 'left' : 'right')
+                    : (leftCount < st.giveLeft ? 'left' : 'right');
+                moveSubItemTo(subDraggingItem, dest);
+            }
             isBubblePointerDown = false;
             draggingPiece = null;
             draggingNumberTile = null;
+            addDraggingItem = null;
+            subDraggingItem = null;
         }
 
         canvas.addEventListener('pointerup', handlePointerEnd);
@@ -1284,14 +3042,87 @@
 
         /**
          * ====================================================================
-         * モード切替・ステージ進行・リサイズ・メインループ
+         * モード切替・ステージ進行・一覧モーダル・リサイズ・メインループ
          * ====================================================================
          */
+        function prevStage(mode) {
+            ensureAudioStarted();
+            playGentleNote(4);
+            if (mode === 'number') initNumberStage(currentNumberStage - 1);
+            else if (mode === 'add') initAddStage(currentAddStage - 1);
+            else if (mode === 'sub') initSubStage(currentSubStage - 1);
+            else if (mode === 'puzzle') initPuzzleStage(currentPuzzleStage - 1);
+        }
+
+        function nextStage(mode) {
+            ensureAudioStarted();
+            playGentleNote(6);
+            if (mode === 'number') initNumberStage(currentNumberStage + 1);
+            else if (mode === 'add') initAddStage(currentAddStage + 1);
+            else if (mode === 'sub') initSubStage(currentSubStage + 1);
+            else if (mode === 'puzzle') initPuzzleStage(currentPuzzleStage + 1);
+        }
+
+        function openStageSelect(mode) {
+            ensureAudioStarted();
+            const titleEl = document.getElementById('stage-select-title');
+            const gridEl = document.getElementById('stage-select-grid');
+            gridEl.innerHTML = '';
+
+            const config = {
+                number: { title: '🔢 かずあわせ（40もん）', list: NUMBER_STAGES, cur: currentNumberStage, init: initNumberStage, activeBg: 'bg-emerald-400 text-white border-emerald-600' },
+                add:    { title: '🧺 あわせる（36もん）', list: ADD_STAGES, cur: currentAddStage, init: initAddStage, activeBg: 'bg-rose-400 text-white border-rose-600' },
+                sub:    { title: '🍽️ わける（36もん）', list: SUB_STAGES, cur: currentSubStage, init: initSubStage, activeBg: 'bg-violet-400 text-white border-violet-600' },
+                puzzle: { title: '🔺 ずけいパズル（36もん）', list: PUZZLE_STAGES, cur: currentPuzzleStage, init: initPuzzleStage, activeBg: 'bg-amber-400 text-white border-amber-600' }
+            }[mode];
+            if (!config) return;
+
+            titleEl.textContent = config.title;
+            const cleared = clearedStages[mode] || [];
+
+            config.list.forEach((item, idx) => {
+                const isCur = idx === config.cur;
+                const isDone = cleared.includes(idx);
+                const btn = document.createElement('button');
+                let subtitle = '';
+                if (mode === 'puzzle') subtitle = item.name;
+                else if (mode === 'number') subtitle = item.cards[0].emoji;
+                else if (mode === 'add') subtitle = `${item.a}+${item.b}`;
+                else if (mode === 'sub') subtitle = item.mode === 'half' ? 'はんぶん' : `${item.total}→${item.giveLeft}`;
+
+                btn.className = `bouncy-btn relative flex flex-col items-center justify-center p-2 rounded-2xl border-b-4 font-bold text-center min-h-[58px] ${
+                    isCur
+                        ? config.activeBg
+                        : (isDone ? 'bg-amber-50 text-amber-800 border-amber-300' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100')
+                }`;
+                btn.innerHTML = `
+                    <span class="text-sm sm:text-base font-black leading-tight">${idx + 1}${isDone ? ' ⭐' : ''}</span>
+                    <span class="text-[10px] leading-tight mt-0.5 truncate max-w-full opacity-90">${subtitle}</span>
+                `;
+                btn.onclick = () => {
+                    closeStageSelect();
+                    config.init(idx);
+                    playGentleNote(5);
+                };
+                gridEl.appendChild(btn);
+            });
+
+            document.getElementById('stage-select-modal').classList.remove('hidden');
+        }
+
+        function closeStageSelect() {
+            document.getElementById('stage-select-modal').classList.add('hidden');
+        }
+
         function handleNextStage() {
             ensureAudioStarted();
             playGentleNote(7);
             if (currentMode === 'number') {
                 initNumberStage(currentNumberStage + 1);
+            } else if (currentMode === 'add') {
+                initAddStage(currentAddStage + 1);
+            } else if (currentMode === 'sub') {
+                initSubStage(currentSubStage + 1);
             } else if (currentMode === 'puzzle') {
                 initPuzzleStage(currentPuzzleStage + 1);
             }
@@ -1301,29 +3132,33 @@
             ensureAudioStarted();
             currentMode = mode;
             particles = [];
+            closeStageSelect();
 
             // ガイド文言の更新
-            const guide = document.getElementById('guide-banner');
             const guides = {
                 number: 'いくつ あるかな？ おなじ すうじを はめてみよう！',
-                puzzle: 'おおきな かたちを くみあわせて えを つくろう！',
+                add:    '2つの おさらから まんなかの おさらへ あつめよう！',
+                sub:    'うえの おさらから 2つの おさらへ わけよう！',
+                puzzle: 'かたちを タップで まわして、ぴたっと はめよう！',
                 bubble: 'ゆびで さわって しゃぼんだまを わろう！'
             };
-            guide.textContent = guides[mode];
+            setGuideText(guides[mode]);
 
             // タブの見た目を更新
             const tabConfig = {
                 number: { active: 'bg-emerald-400 text-white border-emerald-600 tab-active', inactive: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
+                add:    { active: 'bg-rose-400 text-white border-rose-600 tab-active', inactive: 'bg-rose-100 text-rose-800 border-rose-300' },
+                sub:    { active: 'bg-violet-400 text-white border-violet-600 tab-active', inactive: 'bg-violet-100 text-violet-800 border-violet-300' },
                 puzzle: { active: 'bg-amber-400 text-white border-amber-600 tab-active', inactive: 'bg-amber-100 text-amber-800 border-amber-300' },
                 bubble: { active: 'bg-sky-400 text-white border-sky-600 tab-active', inactive: 'bg-sky-100 text-sky-800 border-sky-300' }
             };
 
-            ['number', 'puzzle', 'bubble'].forEach(m => {
+            ['number', 'add', 'sub', 'puzzle', 'bubble'].forEach(m => {
                 const btn = document.getElementById(`tab-${m}`);
                 const ctrl = document.getElementById(`controls-${m}`);
                 const isActive = m === mode;
 
-                btn.className = `bouncy-btn flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-2xl font-bold text-sm sm:text-lg border-b-4 shadow-md ${isActive ? tabConfig[m].active : tabConfig[m].inactive}`;
+                btn.className = `bouncy-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl font-bold text-[10px] sm:text-sm md:text-base border-b-4 shadow-md flex-1 sm:flex-none whitespace-nowrap ${isActive ? tabConfig[m].active : tabConfig[m].inactive}`;
                 ctrl.classList.toggle('hidden', !isActive);
             });
 
@@ -1331,6 +3166,10 @@
 
             if (mode === 'number') {
                 initNumberStage(currentNumberStage);
+            } else if (mode === 'add') {
+                initAddStage(currentAddStage);
+            } else if (mode === 'sub') {
+                initSubStage(currentSubStage);
             } else if (mode === 'puzzle') {
                 initPuzzleStage(currentPuzzleStage);
             } else if (mode === 'bubble' && bubbles.length < 5) {
@@ -1352,6 +3191,10 @@
 
             if (currentMode === 'number') {
                 initNumberStage(currentNumberStage);
+            } else if (currentMode === 'add') {
+                initAddStage(currentAddStage);
+            } else if (currentMode === 'sub') {
+                initSubStage(currentSubStage);
             } else if (currentMode === 'puzzle') {
                 initPuzzleStage(currentPuzzleStage);
             }
@@ -1360,6 +3203,10 @@
         function gameLoop() {
             if (currentMode === 'number') {
                 updateAndDrawNumberGame();
+            } else if (currentMode === 'add') {
+                updateAndDrawAddGame();
+            } else if (currentMode === 'sub') {
+                updateAndDrawSubGame();
             } else if (currentMode === 'puzzle') {
                 updateAndDrawPuzzle();
             } else if (currentMode === 'bubble') {
